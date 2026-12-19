@@ -1,6 +1,6 @@
 {
   "name": "dsh-siba-news",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "private": false,
   "description": "丝芭星闻 SIBA NEWS：追踪 SNH48 GROUP 成员的公开动态与官方近期行程，支持在官方名册中检索现役与毕业爱豆、实时抓取人物最新公开资讯并生成可一键复制的新闻稿。",
   "type": "module",

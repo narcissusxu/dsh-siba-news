@@ -7,7 +7,7 @@
 <p align="center"><code>dsh-siba-news</code> · 把 SNH48 GROUP 的舞台、作品与讨论，收进每位偶像的一页。</p>
 
 <p align="center">
-  <img alt="version 2.1.0" src="https://img.shields.io/badge/version-2.1.0-4f7cff">
+  <img alt="version 2.1.1" src="https://img.shields.io/badge/version-2.1.1-4f7cff">
   <img alt="DSH >= 0.3.0-rc.4" src="https://img.shields.io/badge/DSH-%3E%3D%200.3.0--rc.4-29b6a8">
   <img alt="runtime dependencies 0" src="https://img.shields.io/badge/runtime%20dependencies-0-f59f4b">
   <img alt="license MIT" src="https://img.shields.io/badge/license-MIT-8b7cf6">
@@ -23,7 +23,7 @@
   <a href="#发布状态">发布状态</a>
 </p>
 
-> **v2.1.0 · 官方名册与实时人物专题。** 丝芭星闻是面向 SNH48 GROUP 的独立插件 `dsh-siba-news`。本次升级新增 **可检索的官方名册卡片**：按现役／毕业分组浏览成员档案，点击任一成员即可实时抓取各平台最新公开资讯、查看逐条来源，并生成可一键复制的单人物新闻稿。升级只涉及丝芭星闻自身，不读取、不修改热点简报 `dsh-hotnews` 的入口、代码、缓存或设置。
+> **v2.1.1 · 官方名册与实时人物专题，含新闻稿稳定性修复。** 丝芭星闻是面向 SNH48 GROUP 的独立插件 `dsh-siba-news`。v2.1.0 新增 **可检索的官方名册卡片**：按现役／毕业分组浏览成员档案，点击任一成员即可实时抓取各平台最新公开资讯、查看逐条来源，并生成可一键复制的单人物新闻稿；v2.1.1 修复新闻稿弹层误引用名册状态导致的整页白屏，并新增错误边界与回归测试。升级只涉及丝芭星闻自身，不读取、不修改热点简报 `dsh-hotnews` 的入口、代码、缓存或设置。
 
 **dsh-siba-news** 是一个原生 DeepSeek Harness 插件，零运行时 npm 依赖。Host 每 12 小时聚合公开来源中的成员动态，经过成员消歧、时效与推广过滤、跨平台聚类后，以「一位偶像一组卡片」呈现；也可以按姓名查找任何公开人物（包括已不在当前官方名册中的毕业前辈），围绕一个人实时检索、整理与成稿。
 
@@ -120,7 +120,7 @@
 npm 正式发布后：
 
 ```sh
-dsh plugin add dsh-siba-news@2.1.0
+dsh plugin add dsh-siba-news@2.1.1
 ```
 
 当前可从源码或本地包目录安装：克隆 [仓库](https://github.com/narcissusxu/dsh-siba-news) 后，在 DSH 插件管理器中选择本地包目录 `dsh-siba-news`，或使用 `dsh plugin add` 从本地目录／打包 tarball 安装。安装后在左侧栏找到 **丝芭星闻**。
@@ -179,7 +179,7 @@ dsh plugin add dsh-siba-news@2.1.0
 git clone https://github.com/narcissusxu/dsh-siba-news.git
 cd dsh-siba-news
 npm run check        # Host、客户端、核心库、来源适配器、日程与人物模块语法
-npm test             # 13 项零依赖单元测试
+npm test             # 15 项零依赖单元测试
 npm pack --dry-run   # 检查 npm 发布白名单与体积
 ```
 
@@ -198,7 +198,7 @@ dsh-siba-news/
 ├─ cordis.patch.yml         # DSH 插件配置补丁
 ├─ assets/                  # 512px 原创图标与六张真实界面截图
 ├─ screenshots.json         # 展示图清单
-├─ test.mjs                 # 零依赖单元测试（13 项）
+├─ test.mjs                 # 零依赖单元测试（15 项）
 ├─ docs/
 │  ├─ PUBLISHING.md         # npm、GitHub Release 与市场提交手册
 │  └─ marketplace-entry.yml # 社区市场条目草稿
@@ -214,7 +214,7 @@ dsh-siba-news/
 
 | 项目 | 结果 |
 | --- | --- |
-| 语法与单元测试 | `npm run check` 通过；`npm test` **13 / 13** 通过。新增人物解析、人物资讯过滤与公开人物语境、人物新闻稿纯文本保留等用例；覆盖 IDFT 名册归一化与升级独立命名空间 |
+| 语法与单元测试 | `npm run check` 通过；`npm test` **15 / 15** 通过。新增人物解析、人物资讯过滤与公开人物语境、人物新闻稿纯文本保留等用例；覆盖 IDFT 名册归一化与升级独立命名空间。v2.1.1 新增两项界面回归：新闻稿弹层不得引用名册局部状态；主面板必须由错误边界保护并显示可恢复提示 |
 | 首页真实刷新 | 升级后 Host 自动完成新一轮：官方时间表 5 个来源在线，原始扫描 400 条；时效、推广与相关性筛选后保留 97 条候选，跨平台聚类展示 31 位偶像的 55 条动态；55 / 55 条获得 AI 摘要，本轮命中来源为 B站、今日头条、360资讯 |
 | 官方名册 | 官方接口归一化 751 位：现役分组 328（其中预备生 84，含 IDFT 81），毕业分组 423（荣誉毕业 42 + 历届档案 381）；合并兼任 20 位；官方日程同步 17 场近期行程。官方名册弹层实测显示全部 751／现役 328／毕业 423，退出再打开会清空旧检索并恢复全部视图 |
 | 名册检索与卡片 | 深色与浅色主题下实机检索 `袁一琦`：命中 1 位荣誉毕业生，卡片展示头像、姓名、昵称、徽标、编号、生日、出道日期、毕业日期、期数与曾属队伍；检索 `黄婷婷`、`李艺彤` 显示「未在官方名册找到」并提供公开资讯检索，不伪造官方身份 |
@@ -222,6 +222,7 @@ dsh-siba-news/
 | 人物稿与复制 | 袁一琦官方人物稿真实生成（约 1,475 字，含 10 条来源链接）并点击「复制全文」：剪贴板测试哨兵被替换为 1,629 字符纯文本，含标题、10 个动态分节、来源 URL、免责声明。黄婷婷公开人物稿真实生成（约 2,364 字，含 17 条来源链接）：复制得到 2,596 字符纯文本，含「公开检索（未在官方名册中收录）」脚注；两次界面均显示「已复制全文」与 toast |
 | 外观 | 恢复自动后宿主深色生效；实机检查浅色首页、深色名册、浅色毕业名册、浅色人物专题与外观设置；恢复默认回到自动主题、系统默认字体与 16 px。字号、楷体与恢复默认在其他既有场景继续可用 |
 | 隔离与兼容 | 本轮 `git diff` 仅包含丝芭星闻仓库内文件；未修改 `dsh-hotnews`。DSH 左侧同时保留「热点简报」与「丝芭星闻」入口，丝芭星闻升级后首页与人物专题均正常运行 |
+| 稳定性修复（v2.1.1） | 复现用户路径：官方名册搜索李婷 → 点击生成人物稿，修复前约 1.2 秒白屏；修复后正常显示撰稿加载态与完整人物稿（约 1,457 字、8 个动态分节）。一键复制后剪贴板取得 1,627 字符纯文本，含标题、导语、8 条来源与免责声明；关闭弹层后人物专题可用，返回首页生成多人物新闻稿同样正常。新增 `SibaErrorBoundary`，渲染异常时显示主题匹配的恢复页而非整页空白 |
 | 定时 | 12 小时排期、倒计时、手动刷新及人物专题独立刷新已验证；未在测试中真实等待完整 12 小时周期 |
 
 星闻内容、命中来源与模型输出会随时间和配置变化，上表是发布前的一次实机快照，不是长期数据承诺。
@@ -230,8 +231,8 @@ dsh-siba-news/
 
 | 渠道 | 状态 |
 | --- | --- |
-| GitHub 源码 | 独立仓库 `narcissusxu/dsh-siba-news`；v2.1.0 为当前升级版本，历史提交见 git log |
-| npm 包 `dsh-siba-news` | 尚未发布；v2.1.0 元数据、白名单与 tarball 在本地检查 |
+| GitHub 源码 | 独立仓库 `narcissusxu/dsh-siba-news`；v2.1.1 为当前修复版本，历史提交见 git log |
+| npm 包 `dsh-siba-news` | 尚未发布；v2.1.1 元数据、白名单与 tarball 在本地检查 |
 | GitHub Release / tag | 创建与否由维护者决定；npm `.tgz` 可在 `npm pack` 后附到 Release |
 | awesome-dsh-plugin / dsh-market | 独立 SIBA NEWS 条目草稿；是否提交与收录由维护者决定，收录不代表安全审计 |
 

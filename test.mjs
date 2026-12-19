@@ -383,7 +383,7 @@ test("独立命名空间：包名、插件 ID、路由、缓存与外观键不�
   const read = (path) => readFileSync(new URL(`./${path}`, import.meta.url), "utf8");
   const pkg = JSON.parse(read("package.json"));
   assert.equal(pkg.name, "dsh-siba-news");
-  assert.equal(pkg.version, "2.1.0");
+  assert.equal(pkg.version, "2.1.1");
   assert.match(pkg.repository.url, /narcissusxu\/dsh-siba-news\.git$/);
   assert.match(read("cordis.patch.yml"), /id: dsh-siba-news[\s\S]*name: dsh-siba-news/);
   for (const file of ["index.js", "client.js", "lib/core.js", "lib/performances.js", "lib/sources.js", "lib/member-news.js"]) {
@@ -403,4 +403,33 @@ test("独立命名空间：包名、插件 ID、路由、缓存与外观键不�
   assert.match(read("lib/member-news.js"), /export function collectMemberItems/);
   assert.match(client, /function RosterExplorer/);
   assert.match(client, /function MemberNewsView/);
+});
+
+test("界面回归：新闻稿弹层不引用名册局部状态，重开名册时才重置筛选", () => {
+  const client = readFileSync(new URL("./client.js", import.meta.url), "utf8");
+  const draftModal = client.slice(client.indexOf("function DraftModal("), client.indexOf("function EmptyState("));
+  const roster = client.slice(client.indexOf("function RosterExplorer("), client.indexOf("function MemberNewsView("));
+  assert.ok(draftModal.length > 1000, "应能提取到完整的 DraftModal 源码");
+  assert.ok(roster.length > 1000, "应能提取到完整的 RosterExplorer 源码");
+  // 回归：曾经误把名册的 setQ/setTab 放进新闻稿弹层的 effect，
+  // 打开任何新闻稿都会抛 ReferenceError 并让整个插件白屏。
+  assert.doesNotMatch(draftModal, /\bsetQ\s*\(/);
+  assert.doesNotMatch(draftModal, /\bsetTab\s*\(/);
+  const openEffect = roster.slice(roster.indexOf("useEffect(() => {"), roster.indexOf("useEffect(() => { setLimits"));
+  assert.match(openEffect, /if \(!open\) return undefined;\s*setQ\(""\);\s*setTab\("all"\);\s*setLimits\(/);
+  assert.match(draftModal, /if \(!open\) return null;/);
+});
+
+test("界面容错：主面板由错误边界保护，渲染异常时提供可恢复提示", () => {
+  const client = readFileSync(new URL("./client.js", import.meta.url), "utf8");
+  assert.match(client, /class SibaErrorBoundary extends React\.Component/);
+  assert.match(client, /static getDerivedStateFromError\(error\)/);
+  assert.match(client, /componentDidCatch\(error, info\)/);
+  assert.match(client, /retry\(\)\s*\{\s*this\.setState\(\(state\) => \(\{ error: null, epoch: state\.epoch \+ 1 \}\)\);/);
+  assert.match(client, /key: PANEL_ID \}, SibaPanel\)/);
+  assert.match(client, /丝芭星闻暂时无法显示/);
+  assert.match(client, /重新加载面板/);
+  assert.match(client, /刷新应用/);
+  assert.match(client, /\.siba-crash\{/);
+  assert.doesNotMatch(client, /componentDidCatch\([^)]*\)\s*\{[^}]*throw\b/);
 });

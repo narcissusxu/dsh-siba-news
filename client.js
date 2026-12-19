@@ -395,6 +395,12 @@ window.__ModuleLoader__.load({
 .siba-member-notice svg{flex:none;margin-top:3px;color:var(--warm)}
 .siba-member-notice strong{color:var(--ink);font-weight:720}
 .siba-member-empty{min-height:280px}
+.siba-crash{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:48px 24px}
+.siba-crash-orb{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:color-mix(in srgb,var(--danger,#e5484d) 12%,transparent);color:var(--danger,#e5484d);margin-bottom:4px}
+.siba-crash h2{margin:0;font-size:1.35em;color:var(--ink);font-weight:750;letter-spacing:-.01em}
+.siba-crash p{margin:0;max-width:460px;color:var(--muted);line-height:1.8;font-size:.88em}
+.siba-crash code{max-width:min(92vw,620px);padding:8px 13px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2);font:12px/1.6 ui-monospace,Consolas,monospace;word-break:break-word;white-space:pre-wrap}
+.siba-crash-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
 @media(max-width:1040px){.siba-spot{width:270px}.siba-hero{padding:28px}.siba-count .hide-md{display:none}}
 @media(max-width:860px){.siba-hero{flex-direction:column;gap:20px}.siba-spot{width:100%;align-self:stretch}.siba-stories{grid-template-columns:1fr}.siba-idolmeta{max-width:46%}.siba-brandsub{display:none}.siba-main{padding:20px 20px 44px}.siba-topin{padding:12px 20px}.siba-roster-overlay{padding:16px}.siba-roster-head{padding:20px 20px 16px}.siba-roster-body{padding:6px 20px 22px}.siba-roster-foot{padding:9px 20px}.siba-member-hero{align-items:flex-start;padding:24px 22px}.siba-member-actions{align-items:flex-end}.siba-roster-groupnote{display:none}}
 @media(max-width:680px){.siba-actions{gap:6px}.siba-brand{gap:8px}.siba-count{display:none}.siba-btn.primary.gen{padding:8px 10px}.siba-main{padding:16px 14px 38px}.siba-hero{padding:24px 20px;border-radius:22px}.siba-hero h1{font-size:1.65em}.siba-stats{gap:14px}.siba-toolbar{gap:8px}.siba-search{flex:1 1 100%;min-width:0;margin-left:0}.siba-resultmeta{display:none}.siba-idolmeta{display:none}.siba-stories{gap:10px}.siba-story{padding:15px}.siba-modalhead{padding:20px 18px 0}.siba-modalsub{padding:7px 18px 0}.siba-modalbody{padding:14px 18px 8px}.siba-draft-leadline,.siba-draft-story{margin-left:0}.siba-modalfoot{padding:11px 14px}.siba-pop{right:-76px;width:262px}.siba-top{position:sticky}.siba-roster-long{display:none}.siba-roster-short{display:inline}.siba-btn.roster-entry{padding:8px 10px}.siba-roster-overlay{padding:0}.siba-roster{width:100%;height:100vh;max-height:none;border-radius:0;border:0}.siba-roster-head{padding:18px 16px 14px}.siba-roster-title h2{font-size:1.3em}.siba-roster-badge{width:40px;height:40px;border-radius:13px}.siba-roster-controls{gap:7px;margin-top:13px}.siba-roster-tabs{width:100%}.siba-roster-tabs button{flex:1;padding:7px 5px}.siba-roster-search{flex:1 1 100%;min-width:0}.siba-roster-body{padding:4px 14px 18px}.siba-roster-grid{grid-template-columns:1fr}.siba-roster-card{padding:15px}.siba-roster-foot{padding:8px 14px;font-size:.64em}.siba-member-hero{flex-direction:column;gap:14px;padding:20px 18px;border-radius:22px}.siba-avatar.member-big{width:88px;height:88px;border-radius:24px}.siba-member-name{font-size:1.55em}.siba-member-actions{flex-direction:row;align-items:center;width:100%;justify-content:space-between}.siba-member-sectionhead{margin-top:20px}.siba-member-sourcenote{margin-left:0;width:100%}}
@@ -596,8 +602,6 @@ window.__ModuleLoader__.load({
       const working = status === "working";
       useEffect(() => {
         if (!open) return undefined;
-        setQ("");
-        setTab("all");
         const key = (e) => { if (e.key === "Escape") onClose(); };
         document.addEventListener("keydown", key);
         const prev = document.body.style.overflow;
@@ -712,6 +716,9 @@ window.__ModuleLoader__.load({
       const searchRef = useRef(null);
       useEffect(() => {
         if (!open) return undefined;
+        setQ("");
+        setTab("all");
+        setLimits({ active: ROSTER_PAGE, graduated: ROSTER_PAGE });
         const key = (e) => { if (e.key === "Escape") onClose(); };
         document.addEventListener("keydown", key);
         const prev = document.body.style.overflow;
@@ -1179,11 +1186,56 @@ window.__ModuleLoader__.load({
       return h(BrandMark, { size: 18 });
     }
 
+    class SibaErrorBoundary extends React.Component {
+      constructor(props) {
+        super(props);
+        this.state = { error: null, epoch: 0 };
+        this.retry = this.retry.bind(this);
+      }
+
+      static getDerivedStateFromError(error) {
+        return { error: error instanceof Error ? error : new Error(String(error || "界面发生未知错误")) };
+      }
+
+      componentDidCatch(error, info) {
+        try { console.error("[dsh-siba-news] panel render failed:", error, info?.componentStack || ""); } catch { /* logging must never break the fallback */ }
+      }
+
+      retry() {
+        this.setState((state) => ({ error: null, epoch: state.epoch + 1 }));
+      }
+
+      render() {
+        if (!this.state.error) return h(React.Fragment, { key: this.state.epoch }, this.props.children);
+        let theme = "light";
+        try {
+          const saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || "{}");
+          if (saved.theme === "light" || saved.theme === "dark") theme = saved.theme;
+          else if (window.matchMedia?.("(prefers-color-scheme: dark)")?.matches) theme = "dark";
+        } catch { /* use the light fallback */ }
+        const detail = String(this.state.error?.message || this.state.error || "未知错误").slice(0, 260);
+        return h("div", { className: "siba-app", "data-theme": theme },
+          h("style", null, CSS),
+          h("div", { className: "siba-crash", role: "alert" },
+            h("div", { className: "siba-crash-orb" }, h(Icon, { name: "alert", size: 28 })),
+            h("h2", null, "丝芭星闻暂时无法显示"),
+            h("p", null, "界面遇到了一点问题，已为你保护当前页面。请先尝试重新加载面板；若仍无法恢复，可以切换到其他页面后再回来。"),
+            h("code", null, "诊断信息：", detail),
+            h("div", { className: "siba-crash-actions" },
+              h("button", { type: "button", className: "siba-btn primary", onClick: this.retry }, h(Icon, { name: "refresh", size: 15 }), "重新加载面板"),
+              h("button", { type: "button", className: "siba-btn ghost", onClick: () => { try { window.location.reload(); } catch { /* ignore */ } } }, "刷新应用"))));
+      }
+    }
+
+    function SibaPanel() {
+      return h(SibaErrorBoundary, null, h(SibaNewsPage));
+    }
+
     function registerPanels(ctx) {
       const slots = ctx.slots;
       const disposers = [];
       disposers.push(slots.inject("sidebar.panellist", () => slots.register({ name: "sidebar.panellist", id: PANEL_ID, order: 42, label: () => "丝芭星闻" }, SidebarIcon)));
-      disposers.push(slots.inject("main", () => slots.register({ name: "main", key: PANEL_ID }, SibaNewsPage)));
+      disposers.push(slots.inject("main", () => slots.register({ name: "main", key: PANEL_ID }, SibaPanel)));
       return () => { for (const d of disposers.splice(0)) { try { if (typeof d === "function") d(); } catch { /* ignore */ } } };
     }
     const inject = ["slots", "layout", "locale"];

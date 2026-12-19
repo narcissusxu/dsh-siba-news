@@ -1,6 +1,6 @@
 # 正式发布手册
 
-本文件记录 **丝芭星闻 SIBA NEWS（`dsh-siba-news`）** v2.1.0 发布准备版之后的对外步骤。**把代码推送到 GitHub 不会自动发布 npm 包、创建 GitHub Release 或提交市场收录 PR。** 这些外部发布动作由维护者在确认后执行。
+本文件记录 **丝芭星闻 SIBA NEWS（`dsh-siba-news`）** v2.1.1 发布准备版之后的对外步骤。**把代码推送到 GitHub 不会自动发布 npm 包、创建 GitHub Release 或提交市场收录 PR。** 这些外部发布动作由维护者在确认后执行。
 
 > 本插件是独立产品、独立 npm 包、独立仓库。不要把它的源码再推到 `narcissusxu/dsh-hotnews`，不要修改热点简报的 npm 包、Release 或市场条目。下面的新仓库与 npm 名称在发布前都需要实时确认。
 
@@ -21,9 +21,9 @@ npm pack --dry-run
 npm pack
 ```
 
-预期：语法检查通过，13 项测试全部通过，tarball 只含白名单中的 `index.js`、`client.js`、`lib/`（含 `member-news.js`）、配置、图标、六张真实界面截图、locale、文档、许可证与 `package.json`。`node_modules`、缓存、探测脚本、日志与打包产物不应入库。
+预期：语法检查通过，15 项测试全部通过（含新闻稿弹层与错误边界两项界面回归），tarball 只含白名单中的 `index.js`、`client.js`、`lib/`（含 `member-news.js`）、配置、图标、六张真实界面截图、locale、文档、许可证与 `package.json`。`node_modules`、缓存、探测脚本、日志与打包产物不应入库。
 
-tarball 为 `dsh-siba-news-2.1.0.tgz`（在 `.gitignore` 中忽略）。可在干净临时目录解包核对，再安装到干净 DSH profile 验证；不要覆盖用户正在使用的正式 profile。
+tarball 为 `dsh-siba-news-2.1.1.tgz`（在 `.gitignore` 中忽略）。可在干净临时目录解包核对，再安装到干净 DSH profile 验证；不要覆盖用户正在使用的正式 profile。
 
 ## 3. npm 发布
 
@@ -42,21 +42,21 @@ npm publish --access public
 发布后不要只看命令提示，检查 registry：
 
 ```sh
-npm view dsh-siba-news@2.1.0 dist.tarball repository.url version
+npm view dsh-siba-news@2.1.1 dist.tarball repository.url version
 ```
 
 全新包可能短暂出现 `latest` 占位或 tarball 暂不可下载；以 registry 实际返回和从干净 DSH profile 安装结果为准。若刚发布版本未被标签识别，可显式指定版本：
 
 ```sh
-dsh plugin add dsh-siba-news@2.1.0
+dsh plugin add dsh-siba-news@2.1.1
 ```
 
 ## 4. GitHub Release（可选，推荐）
 
-推送并验证后可创建 `v2.1.0` tag 与 GitHub Release。若市场需要预构建回退，可将 `npm pack` 生成的 `dsh-siba-news-2.1.0.tgz` 作为 Release 附件：
+推送并验证后可创建 `v2.1.1` tag 与 GitHub Release。若市场需要预构建回退，可将 `npm pack` 生成的 `dsh-siba-news-2.1.1.tgz` 作为 Release 附件：
 
 ```yaml
-tarball: https://github.com/narcissusxu/dsh-siba-news/releases/download/v2.1.0/dsh-siba-news-2.1.0.tgz
+tarball: https://github.com/narcissusxu/dsh-siba-news/releases/download/v2.1.1/dsh-siba-news-2.1.1.tgz
 ```
 
 不要用手动 `.zip` 作为此字段；市场要求 GitHub Release 托管的 `.tgz`。本次准备只初始化独立源码仓库，不创建远端仓库、tag 或 Release。

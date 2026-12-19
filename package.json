@@ -1,0 +1,85 @@
+{
+  "name": "dsh-siba-news",
+  "version": "1.0.0",
+  "private": false,
+  "description": "丝芭星闻 SIBA NEWS：追踪 SNH48 GROUP 成员的公开动态与官方近期行程，按偶像整理卡片，用 DSH 默认模型生成摘要与可一键复制的新闻稿，每 12 小时更新。",
+  "type": "module",
+  "main": "index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "icon": "icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/en.json": "./locale/en.json",
+    "./locale/zh.json": "./locale/zh.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "icon.svg",
+    "locale",
+    "assets",
+    "screenshots.json",
+    "README.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "docs",
+    "LICENSE",
+    "package.json"
+  ],
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.3.0-rc.4"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node test.mjs",
+    "check": "node --check index.js && node --check client.js && node --check lib/core.js && node --check lib/sources.js && node --check lib/performances.js && node --check test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/narcissusxu/dsh-siba-news.git"
+  },
+  "homepage": "https://github.com/narcissusxu/dsh-siba-news#readme",
+  "bugs": {
+    "url": "https://github.com/narcissusxu/dsh-siba-news/issues"
+  },
+  "author": {
+    "name": "narcissusxu",
+    "url": "https://github.com/narcissusxu"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "siba",
+    "siba-news",
+    "snh48-group",
+    "snh48",
+    "idol-news",
+    "fan-news",
+    "ai-summary"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,20 @@
+# Dependencies and local tooling
+node_modules/
+.idea/
+.vscode/
+
+# Build, pack and test output
+coverage/
+*.tgz
+*.log
+npm-debug.log*
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini

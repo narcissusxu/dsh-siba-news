@@ -1,0 +1,6 @@
+# Bundle patch: inserts the standalone SIBA NEWS host plugin into the active profile.
+# It uses its own package id, routes, cache directory and browser storage key.
+- insert:
+    - id: dsh-siba-news
+      name: dsh-siba-news
+      config: {}

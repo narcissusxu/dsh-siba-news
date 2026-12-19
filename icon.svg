@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="hn-sheet" x1="7" y1="12" x2="27" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4C82FF"/>
+      <stop offset="1" stop-color="#2BB8A6"/>
+    </linearGradient>
+    <linearGradient id="hn-flame" x1="24" y1="4" x2="29" y2="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFA45C"/>
+      <stop offset="1" stop-color="#FF6B72"/>
+    </linearGradient>
+  </defs>
+  <path d="M10.5 11.5H24.5C27.54 11.5 30 13.96 30 17V27.5C30 30.54 27.54 33 24.5 33H11.5C8.46 33 6 30.54 6 27.5V15C6 13.07 7.57 11.5 9.5 11.5H10.5Z" fill="url(#hn-sheet)"/>
+  <path d="M25.4 3.6C27.9 5.3 31.2 8.6 31.2 12.4C31.2 15.5 28.85 17.4 26.05 17.4C23.25 17.4 21 15.4 21 12.55C21 9.8 22.6 7.8 23.4 5.4C23.8 4.2 24.35 3.45 25.4 3.6Z" fill="url(#hn-flame)"/>
+  <path d="M11.5 18.2H20.2M11.5 22.4H24.5M11.5 26.6H21.8" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

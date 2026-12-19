@@ -10,6 +10,11 @@ import {
   buildGroups, shortSummary, plainTextFromDraft, INTERVAL_MS, MAX_PER_IDOL, MAX_ITEMS,
 } from "./lib/core.js";
 import { normalizeSessions, formatEventTime, buildPerformances } from "./lib/performances.js";
+import {
+  MEMBER_SOURCES, MEMBER_TTL_MS, MEMBER_MAX_AGE_MS, resolveMember, collectMemberItems,
+  mergeMemberReports, isLowValueMemberTitle, hasPublicPersonContext,
+  templateMemberDraft, plainTextForMemberDraft, memberPromptPayload,
+} from "./lib/member-news.js";
 import { __test as hostTest } from "./index.js";
 
 const row = (over = {}) => ({
@@ -30,6 +35,7 @@ function fixtureRoster() {
     row({ sid: "10004", sname: "朱虹蓉", tid: "104", tname: "X" }),
     row({ sid: "60001", gid: "60", gname: "CGT", sname: "齐灵泉", tid: "611", tname: "CII" }),
     row({ sid: "40001", gid: "40", gname: "SHY", sname: "历史成员", status: "98", tid: "402", tname: "SIII" }),
+    row({ sid: "70091", gid: "70", gname: "IDFT", sname: "朱燕", pinyin: "zhu yan", nickname: "老干部", pname: "SNH48 测试生", tid: "701", tname: "idft", status: "99", join_day: "2016-10-29", birth_day: "08.20", star_sign_12: "狮子座" }),
     row({ sid: "70001", gid: "70", gname: "IGF", sname: "不应收录" }),
   ]);
 }
@@ -46,9 +52,9 @@ test("文本清洗、JSONP、URL 与标题归一化", () => {
   assert.equal(hashId("same").length, 12);
 });
 
-test("官方名册：过滤外部队，识别现役/预备/荣誉/档案，并按姓名合并兼任", () => {
+test("官方名册：保留 IDFT、过滤未知代称，识别现役/预备/荣誉/档案并合并兼任", () => {
   const roster = fixtureRoster();
-  assert.equal(roster.length, 8);
+  assert.equal(roster.length, 9);
   const byName = new Map(roster.map((m) => [m.name, m]));
   assert.equal(byName.get("柏欣妤").bucket, "active");
   assert.equal(byName.get("柏欣妤").ranking, 3);
@@ -61,6 +67,15 @@ test("官方名册：过滤外部队，识别现役/预备/荣誉/档案，并�
   assert.equal(byName.get("袁一琦").bucket, "honor");
   assert.equal(byName.get("历史成员").bucket, "alumni");
   assert.equal(byName.has("不应收录"), false);
+  const idft = byName.get("朱燕");
+  assert.equal(idft.group, "IDFT");
+  assert.equal(idft.bucket, "active");
+  assert.equal(idft.isPrep, false);
+  assert.equal(idft.team, "IDFT");
+  assert.equal(idft.nickname, "老干部");
+  assert.equal(idft.birthday, "08-20");
+  assert.equal(idft.joinDay, "2016-10-29");
+  assert.deepEqual(idft.currentTeams.map((t) => t.label), ["IDFT"], "IDFT 不再拼成 Team IDFT");
 
   // 兼任 = 同一位成员的两条官方档案，不是两个人。
   const zhu = byName.get("朱怡欣");
@@ -72,13 +87,15 @@ test("官方名册：过滤外部队，识别现役/预备/荣誉/档案，并�
   assert.equal(hong.sid, "20001", "同等现役档案中保持官方名册先后顺序");
   assert.deepEqual(hong.teamCodes.sort(), ["E", "X"]);
   const stats = rosterStats(roster);
-  assert.equal(stats.total, 8);
-  assert.equal(stats.active, 6);
+  assert.equal(stats.total, 9);
+  assert.equal(stats.active, 7);
   assert.equal(stats.prep, 1);
   assert.equal(stats.honor, 1);
   assert.equal(stats.alumni, 1);
   assert.equal(stats.concurrent, 2);
   assert.equal(stats.groups[60].total, 1);
+  assert.equal(stats.groups[70].active, 1);
+  assert.equal(stats.groups[70].code, "IDFT");
   assert.throws(() => normalizeRoster(null), /不是数组/);
 });
 
@@ -252,14 +269,124 @@ test("模型 JSON 解析：支持围栏与说明文字，非法响应抛出可�
   assert.throws(() => hostTest.parseJsonObject(""), /为空/);
 });
 
+test("人物解析：在册成员按 sid/姓名精准匹配，未收录人物明确标记为公开检索", () => {
+  const roster = fixtureRoster();
+  const bySid = resolveMember(roster, { sid: "70091", name: "" });
+  assert.equal(bySid.official, true);
+  assert.equal(bySid.profile.name, "朱燕");
+  assert.equal(bySid.profile.teamLabel, "IDFT");
+  assert.equal(bySid.profile.pname, "SNH48 测试生");
+  assert.equal(bySid.key, "sid-70091");
+  assert.equal(bySid.profile.avatar, "https://www.snh48.com/images/member/zp_70091.jpg");
+  const byName = resolveMember(roster, { name: " 朱 燕 " });
+  assert.equal(byName.official, true);
+  assert.equal(byName.profile.nickname, "老干部");
+  assert.equal(byName.profile.isPrep, false);
+  const publicPerson = resolveMember(roster, { name: "黄婷婷" });
+  assert.equal(publicPerson.official, false);
+  assert.equal(publicPerson.profile.name, "黄婷婷");
+  assert.equal(publicPerson.profile.group, "公开人物");
+  assert.match(publicPerson.key, /^public-[a-f0-9]{12}$/);
+  assert.equal(resolveMember(roster, { name: "黄" }), null);
+  assert.equal(resolveMember(roster, { name: "" }), null);
+});
+
+test("人物资讯：时效、去重、广告与低信息过滤，未收录人物要求额外公开语境", () => {
+  const now = Date.parse("2026-12-19T16:00:00+08:00");
+  const roster = fixtureRoster();
+  const official = resolveMember(roster, { sid: "10001" }).profile;
+  const raw = (title, over = {}) => ({ title, excerpt: `${title}的公开摘要信息。`, publishedAt: now - 3600e3, url: `https://example.test/${hashId(title)}`, author: "发布者", tags: "", metrics: {}, ...over });
+  const def = (id) => MEMBER_SOURCES.find((s) => s.id === id);
+  const results = [
+    { def: def("bilibili"), status: "ok", rows: [
+      raw("柏欣妤《Whisper》舞台直拍"),
+      raw("柏欣妤同款限时优惠！下单立减100元", { publishedAt: now - 7200e3 }),
+      raw("【柏欣妤】", { publishedAt: now - 8000e3 }),
+      raw("本周精彩舞台混剪", { publishedAt: now - 9000e3 }),
+      raw("柏欣妤《Whisper》旧舞台", { publishedAt: now - MEMBER_MAX_AGE_MS - 1000 }),
+    ] },
+    { def: def("toutiao"), status: "ok", rows: [
+      raw("柏欣妤《Whisper》舞台直拍", { publishedAt: now - 1800e3 }),
+      raw("柏欣妤出席冬季企划发布会", { publishedAt: now - 2400e3 }),
+      raw("柏欣妤的彩排花絮", { publishedAt: now + 48 * 3600e3 }),
+    ] },
+    { def: def("so360"), status: "error", rows: [], message: "公开来源超时" },
+  ];
+  const { items, reports, stats } = collectMemberItems(results, official, now);
+  assert.deepEqual(items.map((i) => i.title), ["柏欣妤出席冬季企划发布会", "柏欣妤《Whisper》舞台直拍"], "跨来源同题只留一条，其余按发布时间倒序");
+  assert.ok(items.every((i) => i.summaryMode === "rule" && i.query === "柏欣妤" && i.sourceName));
+  assert.equal(stats.filteredAd, 1);
+  assert.equal(stats.filteredLowValue, 1);
+  assert.equal(stats.filteredStale, 2);
+  assert.equal(stats.duplicates, 1);
+  assert.equal(reports.length, 3);
+  assert.equal(reports[0].scanned, 5);
+  assert.equal(reports[0].kept, 1);
+  assert.equal(reports[1].kept, 1);
+  assert.equal(reports[2].status, "error");
+  assert.equal(reports[2].kept, 0);
+  const merged = mergeMemberReports(results, { reports });
+  assert.equal(merged.find((r) => r.id === "so360").message, "公开来源超时");
+  assert.match(merged.find((r) => r.id === "bilibili").message, /保留 1 条/);
+
+  // 对未收录人物（例如此处仅用作关键词的黄婷婷），任意同名内容不得自动算作她的新闻。
+  const publicPerson = resolveMember(roster, { name: "黄婷婷" }).profile;
+  const external = collectMemberItems([{ def: def("toutiao"), status: "ok", rows: [
+    raw("黄婷婷亮相音乐剧舞台", { excerpt: "演员黄婷婷参演音乐剧。", publishedAt: now - 1800e3 }),
+    raw("营养师黄婷婷分享早餐做法", { excerpt: "健康饮食建议。", publishedAt: now - 1200e3 }),
+    raw("黄婷婷近照", { excerpt: "一组近照。", publishedAt: now - 900e3 }),
+  ] }], publicPerson, now);
+  assert.deepEqual(external.items.map((i) => i.title), ["黄婷婷亮相音乐剧舞台"]);
+  assert.equal(external.stats.filteredContext, 1);
+  assert.equal(external.stats.filteredLowValue, 1);
+  assert.equal(hasPublicPersonContext("黄婷婷近照", {}, "黄婷婷"), false);
+  assert.equal(isLowValueMemberTitle("黄婷婷 20261218", "黄婷婷", true), true);
+  assert.equal(isLowValueMemberTitle("黄婷婷亮相音乐剧舞台", "黄婷婷", true), false);
+  assert.equal(MEMBER_TTL_MS, 10 * 60 * 1000);
+});
+
+test("人物新闻稿：单人物专题、来源与未收录声明随纯文本复制保留", () => {
+  const now = Date.parse("2026-12-19T16:05:00+08:00");
+  const profile = resolveMember(fixtureRoster(), { name: "黄婷婷" }).profile;
+  const items = [
+    { id: "m1", sourceName: "B站", title: "黄婷婷亮相音乐剧舞台", summary: "演员黄婷婷参演音乐剧的公开动态。", sourceId: "bilibili", url: "https://example.test/m1", publishedAt: now - 1800e3, summaryMode: "ai" },
+    { id: "m2", sourceName: "今日头条", title: "黄婷婷分享排练幕后", summary: "黄婷婷分享排练幕后片段。", sourceId: "toutiao", url: "https://example.test/m2", publishedAt: now - 7200e3, summaryMode: "ai" },
+  ];
+  const record = { key: "public-demo", profile, items };
+  const draft = templateMemberDraft(record, { title: "黄婷婷音乐剧舞台与排练幕后受关注", intro: "近期公开资讯聚焦黄婷婷的音乐剧舞台与排练幕后。", lead: "从舞台到幕后，黄婷婷的动态引发讨论。" }, "", { provider: "deepseek-official", model: "deepseek-flash" }, now);
+  assert.equal(draft.scope, "member");
+  assert.equal(draft.mode, "ai");
+  assert.equal(draft.round, null);
+  assert.equal(draft.sections.length, 1);
+  assert.equal(draft.sections[0].name, "黄婷婷");
+  assert.equal(draft.sections[0].stories.length, 2);
+  assert.equal(draft.stats.stories, 2);
+  assert.match(draft.title, /^黄婷婷/);
+  const text = plainTextForMemberDraft(draft);
+  assert.match(text, /【黄婷婷｜公开资讯检索】/);
+  assert.match(text, /来源：B站/);
+  assert.match(text, /来源：今日头条/);
+  assert.match(text, /https:\/\/example\.test\/m1/);
+  assert.match(text, /实时人物专题 · 黄婷婷 · 2 条公开动态 · 公开检索（未在官方名册中收录）/);
+  assert.match(text, /未独立采访或核实/);
+  assert.doesNotMatch(text, /第 0 轮/);
+  const payload = memberPromptPayload(record);
+  assert.equal(payload.length, 2);
+  assert.match(payload[0], /黄婷婷亮相音乐剧舞台/);
+  const fallback = templateMemberDraft(record, null, "", {}, now);
+  assert.equal(fallback.mode, "template");
+  assert.match(fallback.intro, /2 条近期动态/);
+  assert.match(plainTextForMemberDraft(fallback), /来源：B站/);
+});
+
 test("独立命名空间：包名、插件 ID、路由、缓存与外观键不引用热点简报", () => {
   const read = (path) => readFileSync(new URL(`./${path}`, import.meta.url), "utf8");
   const pkg = JSON.parse(read("package.json"));
   assert.equal(pkg.name, "dsh-siba-news");
-  assert.equal(pkg.version, "1.0.0");
+  assert.equal(pkg.version, "2.1.0");
   assert.match(pkg.repository.url, /narcissusxu\/dsh-siba-news\.git$/);
   assert.match(read("cordis.patch.yml"), /id: dsh-siba-news[\s\S]*name: dsh-siba-news/);
-  for (const file of ["index.js", "client.js", "lib/core.js", "lib/performances.js", "lib/sources.js"]) {
+  for (const file of ["index.js", "client.js", "lib/core.js", "lib/performances.js", "lib/sources.js", "lib/member-news.js"]) {
     assert.doesNotMatch(read(file), /hotnews/i, `${file} 不应引用旧插件命名空间`);
   }
   const client = read("client.js");
@@ -273,4 +400,7 @@ test("独立命名空间：包名、插件 ID、路由、缓存与外观键不�
   assert.match(host, /state: "\/api\/dsh-siba-news\/state"/);
   assert.match(host, /return join\(home, "dsh-siba-news"\)/);
   assert.match(host, /x-dsh-siba-news/);
+  assert.match(read("lib/member-news.js"), /export function collectMemberItems/);
+  assert.match(client, /function RosterExplorer/);
+  assert.match(client, /function MemberNewsView/);
 });

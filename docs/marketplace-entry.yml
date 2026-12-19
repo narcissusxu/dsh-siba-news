@@ -2,6 +2,6 @@ url: https://github.com/narcissusxu/dsh-siba-news
 name: narcissusxu/dsh-siba-news
 category: ui
 description:
-  en: SIBA NEWS tracks public SNH48 GROUP updates by idol with official rosters and upcoming schedules, AI summaries, searchable card groups, and a generated news draft with one-click copy.
-  zh: 丝芭星闻 SIBA NEWS 追踪 SNH48 GROUP 成员的公开动态与官方近期行程，按偶像以卡片整理内容，提供 AI 摘要、搜索筛选与可一键复制的新闻稿。
+  en: SIBA NEWS tracks public SNH48 GROUP updates by idol with upcoming schedules. Browse and search the official roster of active and graduated members by photo, birthday, debut and graduation dates, nickname and past teams; open any member for live public-news search and a one-click-copy person-focused draft.
+  zh: 丝芭星闻 SIBA NEWS 追踪 SNH48 GROUP 成员的公开动态与官方近期行程。按现役／毕业分组检索官方名册爱豆，卡片展示头像、生日、出道与毕业时间、昵称及曾任队伍；点击成员实时抓取各平台最新公开资讯，并自动生成可一键复制的单人物新闻稿。
 icon: https://raw.githubusercontent.com/narcissusxu/dsh-siba-news/master/assets/icon-512.png

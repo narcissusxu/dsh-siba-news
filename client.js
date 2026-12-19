@@ -284,9 +284,120 @@ window.__ModuleLoader__.load({
 .siba-draft-disclaimer{font-size:.7em;color:var(--faint);line-height:1.7;margin:22px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
 .siba-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:9500;padding:9px 16px;border-radius:999px;background:#1c2438;color:#f3f6ff;font-size:.78em;font-weight:600;box-shadow:0 12px 32px rgba(0,0,0,.25);animation:siba-fade .2s ease-out;white-space:nowrap}
 .siba-app[data-theme=dark] .siba-toast{background:#eaf0ff;color:#11192e}
+.siba-roster-short{display:none}
+.siba-roster-overlay{position:fixed;inset:0;z-index:9100;background:rgba(14,20,38,.46);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:24px;animation:siba-fade .18s ease-out}
+.siba-app[data-theme=dark] .siba-roster-overlay{background:rgba(3,6,14,.72)}
+.siba-roster{width:min(1120px,100%);height:min(90vh,930px);display:flex;flex-direction:column;border-radius:26px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-lg);overflow:hidden;animation:siba-fade .22s ease-out;color:var(--ink)}
+.siba-roster-head{flex:none;padding:24px 28px 18px;background:linear-gradient(122deg,color-mix(in srgb,var(--accent) 10%,var(--surface)),var(--surface) 52%,color-mix(in srgb,var(--accent-2) 10%,var(--surface)));border-bottom:1px solid var(--line)}
+.siba-app[data-theme=dark] .siba-roster-head{background:linear-gradient(122deg,#111b35,var(--surface) 55%,#102a30)}
+.siba-roster-top{display:flex;align-items:flex-start;gap:14px}
+.siba-roster-badge{width:46px;height:46px;border-radius:15px;background:var(--pill);color:var(--accent);display:flex;align-items:center;justify-content:center;flex:none}
+.siba-roster-title{flex:1;min-width:0}
+.siba-roster-kicker{display:inline-flex;align-items:center;gap:5px;font-size:.68em;font-weight:720;color:var(--accent);letter-spacing:.07em;text-transform:uppercase;margin-bottom:3px}
+.siba-roster-title h2{margin:0;font-size:1.48em;line-height:1.35;letter-spacing:-.02em;font-weight:800;color:var(--ink)}
+.siba-roster-sub{margin:5px 0 0;font-size:.79em;color:var(--muted);line-height:1.65}
+.siba-roster-counts{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:13px}
+.siba-roster-total{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:var(--pill);color:var(--accent);font-size:.7em;font-weight:700;font-variant-numeric:tabular-nums}
+.siba-roster-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:15px}
+.siba-roster-tabs{display:flex;gap:4px;padding:4px;border-radius:13px;background:var(--surface);border:1px solid var(--line);flex:none}
+.siba-roster-tabs button{padding:6px 12px;border-radius:9px;color:var(--muted);font-size:.77em;font-weight:650;white-space:nowrap;transition:.16s}
+.siba-roster-tabs button:hover{color:var(--ink)}
+.siba-roster-tabs button[aria-pressed=true]{color:var(--accent);background:var(--pill);font-weight:760}
+.siba-roster-tabs button span{margin-left:4px;font-size:.86em;opacity:.8;font-variant-numeric:tabular-nums}
+.siba-roster-search{position:relative;flex:1 1 260px;min-width:210px}
+.siba-roster-search>svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--faint);pointer-events:none}
+.siba-roster-search input{width:100%;height:42px;border-radius:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:0 66px 0 38px;font-size:.82em;outline:none;transition:.18s}
+.siba-roster-search input::placeholder{color:var(--faint)}
+.siba-roster-search input:focus{border-color:color-mix(in srgb,var(--accent) 55%,transparent);box-shadow:0 0 0 3px var(--ring)}
+.siba-roster-search .clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.siba-roster-search .clear:hover{background:var(--surface-2);color:var(--ink)}
+.siba-roster-search .hint{position:absolute;right:42px;top:50%;transform:translateY(-50%);font-size:.64em;color:var(--faint);pointer-events:none}
+.siba-roster-body{flex:1;min-height:0;overflow-y:auto;padding:8px 28px 26px;background:var(--surface);scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
+.siba-roster-group{padding-top:20px}
+.siba-roster-group+.siba-roster-group{border-top:1px solid var(--line);margin-top:20px}
+.siba-roster-grouphd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.siba-roster-grouphd h3{margin:0;font-size:.98em;font-weight:790;letter-spacing:-.01em;color:var(--ink)}
+.siba-roster-groupdot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 3px color-mix(in srgb,var(--good) 14%,transparent)}
+.siba-roster-group.graduated .siba-roster-groupdot{background:var(--warm);box-shadow:0 0 0 3px color-mix(in srgb,var(--warm) 14%,transparent)}
+.siba-roster-groupcount{padding:2px 7px;border-radius:999px;background:var(--surface-2);color:var(--ink-2);font-size:.67em;font-weight:700;font-variant-numeric:tabular-nums}
+.siba-roster-groupnote{margin-left:auto;color:var(--faint);font-size:.68em}
+.siba-roster-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(294px,1fr));gap:12px}
+.siba-roster-card{display:flex;flex-direction:column;min-width:0;width:100%;text-align:left;padding:17px;border-radius:18px;background:var(--surface);border:1px solid var(--line)!important;box-shadow:0 1px 2px rgba(24,39,75,.03);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;color:var(--ink);animation:siba-fade .26s ease-out}
+.siba-roster-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 38%,var(--line))!important;box-shadow:var(--shadow)}
+.siba-roster-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.siba-roster-cardtop{display:flex;align-items:center;gap:12px;min-width:0}
+.siba-avatar.roster-avatar{width:60px;height:60px;border-radius:18px;object-fit:cover;box-shadow:0 5px 14px rgba(24,45,100,.12);font-size:1.2em}
+.siba-roster-who{min-width:0;flex:1}
+.siba-roster-name{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:1.06em;font-weight:790;letter-spacing:-.01em;line-height:1.4}
+.siba-roster-nick{display:block;margin-top:3px;font-size:.72em;color:var(--muted);line-height:1.55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.siba-ribbon{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;font-size:.57em;font-weight:720;letter-spacing:.02em;white-space:nowrap;line-height:1.65}
+.siba-ribbon.active{color:var(--good);background:color-mix(in srgb,var(--good) 11%,transparent)}
+.siba-ribbon.graduated{color:#c97125;background:rgba(238,145,58,.13)}
+.siba-app[data-theme=dark] .siba-ribbon.graduated{color:#ffb079}
+.siba-ribbon.prep{color:var(--accent);background:var(--pill)}
+.siba-roster-affil{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:10px;font-size:.74em;color:var(--ink-2);font-weight:650;line-height:1.55}
+.siba-roster-affil small{font-size:.93em;color:var(--muted);font-weight:550}
+.siba-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:13px}
+.siba-fact{min-width:0;padding:8px 10px;border-radius:11px;background:var(--surface-2);border:1px solid transparent}
+.siba-fact-label{display:flex;align-items:center;gap:4px;font-size:.62em;color:var(--faint);font-weight:600;letter-spacing:.03em;margin-bottom:1px}
+.siba-fact-value{font-size:.77em;color:var(--ink-2);font-weight:650;font-variant-numeric:tabular-nums;line-height:1.5;overflow-wrap:anywhere}
+.siba-fact-value.na{color:var(--faint);font-weight:550}
+.siba-roster-teams{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.siba-roster-teams-label{display:flex;align-items:center;gap:5px;font-size:.64em;color:var(--faint);font-weight:620;margin-bottom:5px}
+.siba-chip-list{display:flex;flex-wrap:wrap;gap:5px}
+.siba-team-chip{display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:3px 7px;border-radius:8px;background:var(--surface-2);color:var(--ink-2);font-size:.67em;font-weight:600;line-height:1.55}
+.siba-team-chip small{font-size:.9em;color:var(--faint);font-weight:500}
+.siba-team-chip.current{color:var(--accent);background:var(--pill)}
+.siba-teamchip-empty{font-size:.69em;color:var(--faint)}
+.siba-roster-cta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px;padding-top:11px;border-top:1px solid var(--line);color:var(--accent);font-size:.73em;font-weight:700}
+.siba-roster-cta span:last-child{display:inline-flex;align-items:center;gap:4px}
+.siba-roster-cta .siba-roster-live{color:var(--muted);font-weight:550}
+.siba-roster-more{display:flex;justify-content:center;padding-top:14px}
+.siba-roster-more button{padding:7px 16px;border-radius:999px;border:1px solid var(--line)!important;background:var(--surface-2);color:var(--ink-2);font-size:.75em;font-weight:660}
+.siba-roster-more button:hover{border-color:var(--line-strong)!important;color:var(--ink)}
+.siba-roster-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:52px 20px 38px;gap:7px}
+.siba-roster-empty-icon{width:54px;height:54px;border-radius:18px;background:var(--pill);color:var(--accent);display:flex;align-items:center;justify-content:center;margin-bottom:5px}
+.siba-roster-empty h3{margin:0;font-size:.98em;font-weight:740;color:var(--ink)}
+.siba-roster-empty p{margin:0;font-size:.79em;line-height:1.75;color:var(--muted);max-width:430px}
+.siba-roster-empty p strong{color:var(--ink-2);font-weight:700}
+.siba-roster-empty .siba-btn{margin-top:11px}
+.siba-roster-foot{flex:none;padding:10px 28px;border-top:1px solid var(--line);background:var(--surface-2);color:var(--faint);font-size:.67em;line-height:1.65}
+.siba-member-back{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:var(--surface);border:1px solid var(--line)!important;color:var(--ink-2);font-size:.75em;font-weight:660;margin-bottom:16px;transition:.16s}
+.siba-member-back:hover{color:var(--ink);border-color:var(--line-strong)!important;transform:translateX(-1px)}
+.siba-member-back svg{transform:rotate(180deg)}
+.siba-member-hero{position:relative;overflow:hidden;display:flex;align-items:center;gap:24px;padding:28px 30px;border-radius:26px;background:linear-gradient(120deg,#fbfcff,#eef3ff 52%,#e7f8f5);border:1px solid rgba(255,255,255,.75);box-shadow:0 1px 2px rgba(24,39,75,.04),0 18px 48px rgba(44,78,160,.09);animation:siba-fade .3s ease-out}
+.siba-app[data-theme=dark] .siba-member-hero{background:linear-gradient(120deg,#11182e,#152548 55%,#102d36);border-color:rgba(160,190,255,.14);box-shadow:0 18px 54px rgba(0,0,0,.28)}
+.siba-member-hero:after{content:"";position:absolute;width:330px;height:330px;right:-110px;top:-190px;border-radius:50%;background:radial-gradient(circle,rgba(92,124,255,.24),transparent 66%);pointer-events:none}
+.siba-avatar.member-big{width:112px;height:112px;border-radius:30px;object-fit:cover;border:3px solid color-mix(in srgb,var(--surface) 78%,transparent);box-shadow:0 14px 34px rgba(24,45,100,.2);font-size:2em;flex:none;position:relative;z-index:1}
+.siba-member-info{flex:1;min-width:0;position:relative;z-index:1}
+.siba-member-kicker{display:inline-flex;align-items:center;gap:5px;color:var(--accent);font-size:.69em;font-weight:720;letter-spacing:.05em;margin-bottom:4px}
+.siba-member-name{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin:0;font-size:1.82em;line-height:1.35;letter-spacing:-.025em;font-weight:820;color:var(--hero-ink)}
+.siba-member-name small{font-size:.43em;color:var(--hero-sub);font-weight:550;letter-spacing:0}
+.siba-member-affil{margin-top:5px;font-size:.8em;color:var(--hero-sub);line-height:1.7}
+.siba-member-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
+.siba-member-tag{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;background:color-mix(in srgb,var(--surface) 58%,transparent);border:1px solid var(--line);color:var(--ink-2);font-size:.69em;font-weight:600}
+.siba-member-tag.warn{color:#b96a21;border-color:rgba(238,145,58,.25);background:rgba(238,145,58,.1)}
+.siba-app[data-theme=dark] .siba-member-tag.warn{color:#ffb079}
+.siba-member-history{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:11px;font-size:.72em;color:var(--hero-sub)}
+.siba-member-history .siba-team-chip{background:color-mix(in srgb,var(--surface) 52%,transparent);color:var(--ink-2)}
+.siba-member-actions{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none;position:relative;z-index:1}
+.siba-member-updated{font-size:.68em;color:var(--hero-sub);white-space:nowrap}
+.siba-member-loading{min-height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;margin-top:18px;border-radius:22px;border:1px dashed var(--line-strong);color:var(--muted);font-size:.84em;text-align:center;padding:30px}
+.siba-member-loading strong{color:var(--ink);font-weight:730;font-size:1.08em}
+.siba-member-loading p{margin:0;max-width:430px;line-height:1.8;font-size:.93em}
+.siba-member-sources{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:16px}
+.siba-member-sourcenote{margin-left:auto;font-size:.7em;color:var(--faint)}
+.siba-member-sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px 0 12px}
+.siba-member-sectionhead h3{margin:0;font-size:1.08em;font-weight:770;letter-spacing:-.01em;color:var(--ink)}
+.siba-member-sectionhead h3 small{font-weight:550;font-size:.72em;color:var(--muted);margin-left:7px}
+.siba-member-sectionhead .siba-btn{padding:7px 12px;font-size:.76em}
+.siba-member-notice{margin-top:14px;display:flex;align-items:flex-start;gap:9px;padding:12px 15px;border-radius:14px;background:color-mix(in srgb,var(--warm) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--warm) 23%,transparent);color:var(--ink-2);font-size:.78em;line-height:1.7}
+.siba-member-notice svg{flex:none;margin-top:3px;color:var(--warm)}
+.siba-member-notice strong{color:var(--ink);font-weight:720}
+.siba-member-empty{min-height:280px}
 @media(max-width:1040px){.siba-spot{width:270px}.siba-hero{padding:28px}.siba-count .hide-md{display:none}}
-@media(max-width:860px){.siba-hero{flex-direction:column;gap:20px}.siba-spot{width:100%;align-self:stretch}.siba-stories{grid-template-columns:1fr}.siba-idolmeta{max-width:46%}.siba-brandsub{display:none}.siba-main{padding:20px 20px 44px}.siba-topin{padding:12px 20px}}
-@media(max-width:680px){.siba-actions{gap:6px}.siba-brand{gap:8px}.siba-count{display:none}.siba-btn.primary.gen{padding:8px 10px}.siba-main{padding:16px 14px 38px}.siba-hero{padding:24px 20px;border-radius:22px}.siba-hero h1{font-size:1.65em}.siba-stats{gap:14px}.siba-toolbar{gap:8px}.siba-search{flex:1 1 100%;min-width:0;margin-left:0}.siba-resultmeta{display:none}.siba-idolmeta{display:none}.siba-stories{gap:10px}.siba-story{padding:15px}.siba-modalhead{padding:20px 18px 0}.siba-modalsub{padding:7px 18px 0}.siba-modalbody{padding:14px 18px 8px}.siba-draft-leadline,.siba-draft-story{margin-left:0}.siba-modalfoot{padding:11px 14px}.siba-pop{right:-76px;width:262px}.siba-top{position:sticky}}
+@media(max-width:860px){.siba-hero{flex-direction:column;gap:20px}.siba-spot{width:100%;align-self:stretch}.siba-stories{grid-template-columns:1fr}.siba-idolmeta{max-width:46%}.siba-brandsub{display:none}.siba-main{padding:20px 20px 44px}.siba-topin{padding:12px 20px}.siba-roster-overlay{padding:16px}.siba-roster-head{padding:20px 20px 16px}.siba-roster-body{padding:6px 20px 22px}.siba-roster-foot{padding:9px 20px}.siba-member-hero{align-items:flex-start;padding:24px 22px}.siba-member-actions{align-items:flex-end}.siba-roster-groupnote{display:none}}
+@media(max-width:680px){.siba-actions{gap:6px}.siba-brand{gap:8px}.siba-count{display:none}.siba-btn.primary.gen{padding:8px 10px}.siba-main{padding:16px 14px 38px}.siba-hero{padding:24px 20px;border-radius:22px}.siba-hero h1{font-size:1.65em}.siba-stats{gap:14px}.siba-toolbar{gap:8px}.siba-search{flex:1 1 100%;min-width:0;margin-left:0}.siba-resultmeta{display:none}.siba-idolmeta{display:none}.siba-stories{gap:10px}.siba-story{padding:15px}.siba-modalhead{padding:20px 18px 0}.siba-modalsub{padding:7px 18px 0}.siba-modalbody{padding:14px 18px 8px}.siba-draft-leadline,.siba-draft-story{margin-left:0}.siba-modalfoot{padding:11px 14px}.siba-pop{right:-76px;width:262px}.siba-top{position:sticky}.siba-roster-long{display:none}.siba-roster-short{display:inline}.siba-btn.roster-entry{padding:8px 10px}.siba-roster-overlay{padding:0}.siba-roster{width:100%;height:100vh;max-height:none;border-radius:0;border:0}.siba-roster-head{padding:18px 16px 14px}.siba-roster-title h2{font-size:1.3em}.siba-roster-badge{width:40px;height:40px;border-radius:13px}.siba-roster-controls{gap:7px;margin-top:13px}.siba-roster-tabs{width:100%}.siba-roster-tabs button{flex:1;padding:7px 5px}.siba-roster-search{flex:1 1 100%;min-width:0}.siba-roster-body{padding:4px 14px 18px}.siba-roster-grid{grid-template-columns:1fr}.siba-roster-card{padding:15px}.siba-roster-foot{padding:8px 14px;font-size:.64em}.siba-member-hero{flex-direction:column;gap:14px;padding:20px 18px;border-radius:22px}.siba-avatar.member-big{width:88px;height:88px;border-radius:24px}.siba-member-name{font-size:1.55em}.siba-member-actions{flex-direction:row;align-items:center;width:100%;justify-content:space-between}.siba-member-sectionhead{margin-top:20px}.siba-member-sourcenote{margin-left:0;width:100%}}
 @media(prefers-reduced-motion:reduce){.siba-app *,.siba-app *:before,.siba-app *:after{animation:none!important;transition:none!important}}
 `;
 
@@ -359,7 +470,7 @@ window.__ModuleLoader__.load({
     /* ---------------------------- components ---------------------------- */
     function Avatar({ idol, className = "siba-avatar" }) {
       const [failed, setFailed] = useState(false);
-      if (!idol || failed) return h("span", { className: `${className} siba-avatar-fallback`, "aria-hidden": "true" }, String(idol?.name || "?").slice(0, 1));
+      if (!idol || failed || !idol.avatar) return h("span", { className: `${className} siba-avatar-fallback`, "aria-hidden": "true" }, String(idol?.name || "?").slice(0, 1));
       return h("img", { className, src: idol.avatar, alt: "", loading: "lazy", referrerPolicy: "no-referrer", onError: () => setFailed(true) });
     }
 
@@ -384,7 +495,7 @@ window.__ModuleLoader__.load({
           h("button", { type: "button", className: "siba-linkbtn", onClick: () => onChange({ ...DEFAULT_APPEARANCE }) }, "恢复默认")));
     }
 
-    function TopBar({ snap, now, resolvedTheme, onToggleTheme, appearance, setAppearance, appearanceOpen, setAppearanceOpen, onRefresh, onDraft }) {
+    function TopBar({ snap, now, appearance, setAppearance, appearanceOpen, setAppearanceOpen, onRefresh, onDraft, onRoster, memberMode = false }) {
       const wrapRef = useRef(null);
       useEffect(() => {
         if (!appearanceOpen) return undefined;
@@ -392,21 +503,26 @@ window.__ModuleLoader__.load({
         document.addEventListener("pointerdown", away, true);
         return () => document.removeEventListener("pointerdown", away, true);
       }, [appearanceOpen]);
-      const refreshing = !!snap?.refreshing;
+      const refreshing = !memberMode && !!snap?.refreshing;
       const draftWorking = snap?.draftStatus === "working";
       const hasDraft = !!snap?.draft || draftWorking;
+      const canDraft = memberMode ? snap?.status === "ready" && (snap?.items?.length || 0) > 0 : (snap?.groups?.length || 0) > 0;
       return h("header", { className: "siba-top" },
         h("div", { className: "siba-topin" },
           h("div", { className: "siba-brand" }, h(BrandMark, { size: 34 }),
             h("div", { className: "siba-brandtext" }, h("div", { className: "siba-brandname" }, "丝芭星闻"), h("div", { className: "siba-brandsub" }, "SIBA NEWS · 偶像动态编辑台"))),
           h("div", { className: "siba-actions" },
-            h("span", { className: "siba-count", title: "每 12 小时自动更新一轮" }, h("span", { className: "dot" }), h("span", { className: "hide-md" }, refreshing ? (snap?.refreshMessage || "正在刷新…") : "下次更新"), !refreshing && h("span", { className: "muted-strong" }, countdown(snap?.nextRefreshAt, now))),
-            h("button", { type: "button", className: "siba-iconbtn", title: refreshing ? "正在刷新" : "立即刷新", "aria-label": "立即刷新", disabled: refreshing, onClick: onRefresh }, h("span", { className: refreshing ? "siba-loader" : "", style: { display: "inline-flex" } }, h(Icon, { name: "refresh", size: 17 }))),
+            memberMode
+              ? h("span", { className: "siba-count", title: "正在按人物实时检索公开来源" }, h("span", { className: "dot" }), "实时人物追踪")
+              : h("span", { className: "siba-count", title: "每 12 小时自动更新一轮" }, h("span", { className: "dot" }), h("span", { className: "hide-md" }, refreshing ? (snap?.refreshMessage || "正在刷新…") : "下次更新"), !refreshing && h("span", { className: "muted-strong" }, countdown(snap?.nextRefreshAt, now))),
+            !memberMode ? h("button", { type: "button", className: "siba-iconbtn", title: refreshing ? "正在刷新" : "立即刷新", "aria-label": "立即刷新", disabled: refreshing, onClick: onRefresh }, h("span", { className: refreshing ? "siba-loader" : "", style: { display: "inline-flex" } }, h(Icon, { name: "refresh", size: 17 }))) : null,
+            h("button", { type: "button", className: "siba-btn ghost roster-entry", title: "打开官方名册，查看全部成员", onClick: onRoster },
+              h(Icon, { name: "users", size: 15 }), h("span", { className: "siba-roster-long" }, "官方名册"), h("span", { className: "siba-roster-short" }, "名册")),
             h("div", { className: "siba-appearance-wrap", ref: wrapRef },
               h("button", { type: "button", className: "siba-iconbtn", title: "外观设置", "aria-label": "外观设置：主题、字体与字号", "aria-expanded": appearanceOpen, onClick: () => setAppearanceOpen((v) => !v) }, h("span", { style: { fontWeight: 750, fontSize: "0.9em", letterSpacing: "-0.02em" } }, "Aa")),
               appearanceOpen && h(AppearancePanel, { appearance, onChange: setAppearance, onClose: () => setAppearanceOpen(false) })),
-            h("button", { type: "button", className: "siba-btn primary gen", disabled: draftWorking || !(snap?.groups?.length), title: draftWorking ? "正在生成新闻稿" : hasDraft ? "查看本轮新闻稿" : "基于本轮动态生成新闻稿", onClick: onDraft },
-              h(Icon, { name: draftWorking ? "refresh" : hasDraft ? "news" : "pen", size: 15, style: draftWorking ? { animation: "siba-spin 1s linear infinite" } : undefined }), draftWorking ? "正在撰稿…" : hasDraft ? "查看新闻稿" : "生成新闻稿"))),
+            h("button", { type: "button", className: "siba-btn primary gen", disabled: draftWorking || !canDraft, title: draftWorking ? "正在生成新闻稿" : memberMode ? (hasDraft ? "查看人物新闻稿" : "基于实时检索生成人物新闻稿") : hasDraft ? "查看本轮新闻稿" : "基于本轮动态生成新闻稿", onClick: onDraft },
+              h(Icon, { name: draftWorking ? "refresh" : hasDraft ? "news" : "pen", size: 15, style: draftWorking ? { animation: "siba-spin 1s linear infinite" } : undefined }), draftWorking ? "正在撰稿…" : memberMode ? (hasDraft ? "查看人物稿" : "生成人物稿") : hasDraft ? "查看新闻稿" : "生成新闻稿"))),
         refreshing && h("div", { className: "siba-progress", "aria-hidden": "true" }));
     }
 
@@ -474,12 +590,14 @@ window.__ModuleLoader__.load({
         h("div", { className: "siba-stories" }, (group.items || []).map((it) => h(StoryCard, { key: it.id, story: it, now }))));
     }
 
-    function DraftModal({ snap, open, onClose, onRegenerate, copied, onCopy, copyError }) {
+    function DraftModal({ snap, open, onClose, onRegenerate, copied, onCopy, copyError, memberMode = false, subjectName = "" }) {
       const status = snap?.draftStatus || "idle";
       const draft = snap?.draft;
       const working = status === "working";
       useEffect(() => {
         if (!open) return undefined;
+        setQ("");
+        setTab("all");
         const key = (e) => { if (e.key === "Escape") onClose(); };
         document.addEventListener("keydown", key);
         const prev = document.body.style.overflow;
@@ -488,16 +606,16 @@ window.__ModuleLoader__.load({
       }, [open]);
       if (!open) return null;
       return h("div", { className: "siba-overlay", onMouseDown: (e) => { if (e.target === e.currentTarget) onClose(); } },
-        h("section", { className: "siba-modal", role: "dialog", "aria-modal": "true", "aria-label": "新闻稿", style: { color: "var(--ink)" } },
+        h("section", { className: "siba-modal", role: "dialog", "aria-modal": "true", "aria-label": memberMode ? "人物新闻稿" : "新闻稿", style: { color: "var(--ink)" } },
           h("div", { className: "siba-modalhead" },
             h("div", { style: { flex: 1, minWidth: 0 } },
               h("div", { className: "siba-modaleyebrow" }, h(Icon, { name: "pen", size: 13 }), working ? "AI 撰稿中" : draft ? (draft.mode === "ai" ? "AI 新闻稿" : "基础版新闻稿") : "新闻稿"),
-              h("h2", null, working ? "正在为你撰写新闻稿…" : draft ? draft.title : "新闻稿暂不可用")),
+              h("h2", null, working ? (memberMode ? `正在为${subjectName || " TA "}撰写最新新闻稿…` : "正在为你撰写新闻稿…") : draft ? draft.title : "新闻稿暂不可用")),
             h("button", { type: "button", className: "siba-modalclose", "aria-label": "关闭新闻稿", onClick: onClose }, h(Icon, { name: "close", size: 18 }))),
           working ? h("div", { className: "siba-draft-state" },
             h("div", { className: "penorb" }, h(Icon, { name: "pen", size: 25 })),
-            h("h3", null, "正在梳理本轮动态"),
-            h("p", null, "正在提炼标题、组织导语并按偶像成稿，通常会花几十秒。关闭窗口不会中断，写完后可以回来查看。"))
+            h("h3", null, memberMode ? "正在实时梳理公开动态" : "正在梳理本轮动态"),
+            h("p", null, memberMode ? "正在检索各平台的最新相关报道，提炼标题、组织导语并按事实边界成稿，通常会花几十秒。关闭窗口不会中断，写完后可以回来查看。" : "正在提炼标题、组织导语并按偶像成稿，通常会花几十秒。关闭窗口不会中断，写完后可以回来查看。"))
             : !draft ? h("div", { className: "siba-draft-state error" },
               h("div", { className: "penorb" }, h(Icon, { name: "alert", size: 25 })),
               h("h3", null, "这次没有生成成功"),
@@ -506,7 +624,7 @@ window.__ModuleLoader__.load({
             : h(React.Fragment, null,
               h("div", { className: "siba-modalsub" },
                 h(Icon, { name: "clock", size: 12 }),
-                h("span", null, formatDateTime(draft.generatedAt), " · ", draft.mode === "ai" ? "AI 辅助撰写" : "规则整理", draft.model ? ` · ${draft.model}` : "", " · 第 ", draft.round, " 轮"),
+                h("span", null, formatDateTime(draft.generatedAt), " · ", draft.mode === "ai" ? "AI 辅助撰写" : "规则整理", draft.model ? ` · ${draft.model}` : "", memberMode ? " · 实时人物专题" : ` · 第 ${draft.round} 轮`),
                 h("span", null)),
               h("div", { className: "siba-modalbody", style: { lineHeight: 1.85 } },
                 draft.notice ? h("div", { className: "siba-draft-notice" }, draft.notice) : null,
@@ -530,6 +648,228 @@ window.__ModuleLoader__.load({
         h("h3", null, title), h("p", null, text), action || null);
     }
 
+    const ROSTER_PAGE = 18;
+    const ROSTER_TABS = [
+      { id: "all", label: "全部" },
+      { id: "active", label: "现役" },
+      { id: "graduated", label: "毕业" },
+    ];
+    const GROUP_ORDER = { SNH48: 0, GNZ48: 1, BEJ48: 2, CKG48: 3, CGT48: 4, SHY48: 5, IDFT: 6 };
+
+    function rosterAffiliation(idol) {
+      if (idol.bucket === "active") {
+        const labels = (idol.currentTeams || []).map((t) => t.label);
+        if (labels.length) return labels.join(" / ");
+        return [idol.group, idol.team && idol.team !== idol.group ? (idol.team.startsWith("Team") ? idol.team : `Team ${idol.team}`) : ""].filter(Boolean).join(" · ");
+      }
+      if (idol.bucket === "honor") return `${idol.group || "SNH48 GROUP"} · 荣誉毕业生`;
+      return [idol.group, idol.team && idol.team !== "历届成员档案" ? (idol.team.startsWith("Team") ? idol.team : `Team ${idol.team}`) : ""].filter(Boolean).join(" · ") || idol.bucketLabel || "历届成员档案";
+    }
+
+    function TeamChips({ idol }) {
+      const former = idol.formerTeams || [];
+      if (!former.length) return h("span", { className: "siba-teamchip-empty" }, idol.bucket === "active" ? "暂无转组记录" : "官方经历未载明");
+      return former.map((t, i) => h("span", { key: `${t.group}-${t.team}-${i}`, className: "siba-team-chip", title: t.date ? `${t.date} ${t.action || ""}` : t.label },
+        t.label, t.date ? h("small", null, `${t.date} ${t.action || ""}`) : null));
+    }
+
+    function RosterCard({ idol, onSelect }) {
+      const graduated = idol.bucket !== "active";
+      const ribbonClass = graduated ? "graduated" : idol.isPrep ? "prep" : "active";
+      const ribbonText = graduated ? (idol.bucket === "honor" ? "荣誉毕业生" : "已毕业") : idol.isPrep ? "预备生" : "现役";
+      const na = "官方未载明";
+      const facts = [
+        { label: "生日", value: idol.birthday || na, icon: "calendar" },
+        { label: "出道时间", value: idol.joinDay || na, icon: "star" },
+        graduated
+          ? { label: "毕业时间", value: idol.graduationDay || na, icon: "clock" }
+          : { label: "星座", value: idol.zodiac || na, icon: "sparkles" },
+        { label: "所属期数", value: idol.pname || na, icon: "users" },
+      ];
+      return h("button", { type: "button", className: "siba-roster-card", onClick: () => onSelect(idol), "aria-label": `${idol.name}，${ribbonText}，点击查看实时动态与新闻稿`, title: `查看${idol.name}的最新动态` },
+        h("div", { className: "siba-roster-cardtop" },
+          h(Avatar, { idol, className: "siba-avatar roster-avatar" }),
+          h("div", { className: "siba-roster-who" },
+            h("div", { className: "siba-roster-name" }, idol.name, h("span", { className: `siba-ribbon ${ribbonClass}` }, ribbonText)),
+            h("span", { className: "siba-roster-nick" }, "昵称：", idol.nickname || "官方未载明")),
+          ),
+        h("div", { className: "siba-roster-affil" }, h(Icon, { name: "pin", size: 12 }), rosterAffiliation(idol), idol.sid ? h("small", null, `No.${idol.sid}`) : null),
+        h("div", { className: "siba-facts" }, facts.map((f) => h("div", { key: f.label, className: "siba-fact" },
+          h("div", { className: "siba-fact-label" }, h(Icon, { name: f.icon, size: 11 }), f.label),
+          h("div", { className: `siba-fact-value ${f.value === na ? "na" : ""}` }, f.value)))),
+        h("div", { className: "siba-roster-teams" },
+          h("div", { className: "siba-roster-teams-label" }, h(Icon, { name: "users", size: 11 }), "曾经的队伍"),
+          h("div", { className: "siba-chip-list" }, h(TeamChips, { idol }))),
+        h("div", { className: "siba-roster-cta" },
+          h("span", { className: "siba-roster-live" }, h(Icon, { name: "sparkles", size: 12 }), "实时人物追踪"),
+          h("span", null, "最新动态与新闻稿", h(Icon, { name: "arrow", size: 12 }))));
+    }
+
+    function RosterExplorer({ open, roster, loading = false, error = "", onRetry, onClose, onMember, onPublic }) {
+      const [q, setQ] = useState("");
+      const [tab, setTab] = useState("all");
+      const [limits, setLimits] = useState({ active: ROSTER_PAGE, graduated: ROSTER_PAGE });
+      const searchRef = useRef(null);
+      useEffect(() => {
+        if (!open) return undefined;
+        const key = (e) => { if (e.key === "Escape") onClose(); };
+        document.addEventListener("keydown", key);
+        const prev = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+        const timer = setTimeout(() => { try { searchRef.current?.focus(); } catch { /* ignore */ } }, 60);
+        return () => { clearTimeout(timer); document.removeEventListener("keydown", key); document.body.style.overflow = prev; };
+      }, [open]);
+      useEffect(() => { setLimits({ active: ROSTER_PAGE, graduated: ROSTER_PAGE }); }, [q, tab]);
+
+      const groups = useMemo(() => {
+        const order = (idol) => [GROUP_ORDER[idol.group] ?? 9, String(idol.pinyin || idol.name || "")];
+        const sorted = (roster || []).slice().sort((a, b) => {
+          const A = order(a), B = order(b);
+          return A[0] - B[0] || A[1].localeCompare(B[1], "zh-Hans-CN");
+        });
+        return { active: sorted.filter((m) => m.bucket === "active"), graduated: sorted.filter((m) => m.bucket !== "active"), all: sorted };
+      }, [roster]);
+      const term = q.trim().toLowerCase();
+      const tokens = term ? term.split(/\s+/).filter(Boolean) : [];
+      const matched = useMemo(() => {
+        if (!tokens.length) return groups;
+        const match = (idol) => {
+          const hay = [
+            idol.name, idol.nickname, idol.pinyin, idol.abbr, idol.sid, idol.group, idol.team, idol.teamLabel, idol.pname,
+            idol.birthday, idol.joinDay, idol.graduationDay, idol.birthplace,
+            ...(idol.currentTeams || []).map((t) => t.label),
+            ...(idol.formerTeams || []).map((t) => `${t.label} ${t.date} ${t.action}`),
+          ].join(" ").toLowerCase();
+          const compact = hay.replace(/\s+/g, "");
+          return tokens.every((t) => hay.includes(t) || compact.includes(t));
+        };
+        return { active: groups.active.filter(match), graduated: groups.graduated.filter(match), all: [] };
+      }, [groups, term]);
+
+      if (!open) return null;
+      const counts = { all: groups.all.length, active: groups.active.length, graduated: groups.graduated.length };
+      const hitCount = matched.active.length + matched.graduated.length;
+      const showActive = tab !== "graduated";
+      const showGraduated = tab !== "active";
+      const noHits = (!showActive || !matched.active.length) && (!showGraduated || !matched.graduated.length);
+      const totalAll = groups.all.length;
+      const prepCount = groups.active.filter((m) => m.isPrep).length;
+      const honorCount = groups.graduated.filter((m) => m.bucket === "honor").length;
+      const alumniCount = groups.graduated.filter((m) => m.bucket === "alumni").length;
+      const loadingRoster = (loading || !roster) && !totalAll;
+      const renderGroup = (kind, list, title, note) => {
+        if (!list.length) return null;
+        const shown = list.slice(0, limits[kind]);
+        return h("section", { key: kind, className: `siba-roster-group ${kind === "graduated" ? "graduated" : ""}`, "aria-label": title },
+          h("div", { className: "siba-roster-grouphd" }, h("span", { className: "siba-roster-groupdot" }), h("h3", null, title), h("span", { className: "siba-roster-groupcount" }, `${list.length} 位`), h("span", { className: "siba-roster-groupnote" }, note)),
+          h("div", { className: "siba-roster-grid" }, shown.map((m) => h(RosterCard, { key: m.sid || m.name, idol: m, onSelect: onMember }))),
+          list.length > shown.length ? h("div", { className: "siba-roster-more" }, h("button", { type: "button", onClick: () => setLimits((v) => ({ ...v, [kind]: v[kind] + ROSTER_PAGE })) }, `展开更多${kind === "active" ? "现役" : "毕业"}成员（还有 ${list.length - shown.length} 位）`)) : null);
+      };
+      return h("div", { className: "siba-roster-overlay", onMouseDown: (e) => { if (e.target === e.currentTarget) onClose(); } },
+        h("section", { className: "siba-roster", role: "dialog", "aria-modal": "true", "aria-label": "丝芭官方名册" },
+          h("div", { className: "siba-roster-head" },
+            h("div", { className: "siba-roster-top" },
+              h("span", { className: "siba-roster-badge" }, h(Icon, { name: "users", size: 23 })),
+              h("div", { className: "siba-roster-title" },
+                h("div", { className: "siba-roster-kicker" }, h(Icon, { name: "star", size: 11 }), "OFFICIAL ROSTER · 官方名册"),
+                h("h2", null, "丝芭官方名册"),
+                h("p", { className: "siba-roster-sub" }, "按现役与毕业分组浏览全部在册成员。点击任意成员卡片，即可实时追踪 TA 的最新公开动态并生成人物新闻稿。")),
+              h("button", { type: "button", className: "siba-iconbtn", "aria-label": "关闭官方名册", title: "关闭（Esc）", onClick: onClose }, h(Icon, { name: "close", size: 18 }))),
+            h("div", { className: "siba-roster-counts" },
+              loadingRoster ? h("span", { className: "siba-roster-total" }, h(Icon, { name: "users", size: 12 }), "正在读取官方名册…")
+                : h(React.Fragment, null,
+                  h("span", { className: "siba-roster-total" }, h(Icon, { name: "users", size: 12 }), `官方在册 ${totalAll} 位`),
+                  h("span", { className: "siba-roster-total" }, `现役 ${counts.active} 位${prepCount ? ` · 含预备生 ${prepCount} 位` : ""}`),
+                  h("span", { className: "siba-roster-total" }, `毕业 ${counts.graduated} 位 · 荣誉毕业 ${honorCount} · 历届档案 ${alumniCount}`))),
+            h("div", { className: "siba-roster-controls" },
+              h("div", { className: "siba-roster-tabs", role: "group", "aria-label": "按成员状态查看名册" },
+                ROSTER_TABS.map((t) => h("button", { key: t.id, type: "button", "aria-pressed": tab === t.id, onClick: () => setTab(t.id) }, t.label, h("span", null, loadingRoster ? "…" : counts[t.id])))),
+              h("div", { className: "siba-roster-search" }, h(Icon, { name: "search", size: 17 }),
+                h("input", { ref: searchRef, type: "search", value: q, placeholder: "搜索姓名、昵称、拼音、期数或曾属队伍…", "aria-label": "搜索官方名册", onChange: (e) => setQ(e.target.value) }),
+                !q ? h("span", { className: "hint" }, "支持拼音") : null,
+                q ? h("button", { type: "button", className: "clear", "aria-label": "清空名册搜索", onClick: () => { setQ(""); try { searchRef.current?.focus(); } catch { /* ignore */ } } }, h(Icon, { name: "close", size: 14 })) : null))),
+          h("div", { className: "siba-roster-body" },
+            term ? h("div", { className: "siba-roster-counts", style: { marginTop: 10 } }, h("span", { className: "siba-roster-total" }, `“${q.trim()}” 匹配到 ${hitCount} 位成员`)) : null,
+            loadingRoster ? h("div", { className: "siba-roster-empty", role: "status" },
+              h("span", { className: "siba-roster-empty-icon" }, h(Icon, { name: "users", size: 25 })),
+              h("h3", null, "正在读取丝芭官方名册"),
+              h("p", null, "正在载入全部在册成员的头像与官方资料，请稍候…"))
+              : error && !totalAll ? h("div", { className: "siba-roster-empty", role: "alert" },
+                h("span", { className: "siba-roster-empty-icon" }, h(Icon, { name: "users", size: 25 })),
+                h("h3", null, "官方名册暂时无法读取"),
+                h("p", null, error),
+                h("button", { type: "button", className: "siba-btn primary", style: { marginTop: 14 }, onClick: onRetry }, "重新载入官方名册"))
+              : noHits ? h("div", { className: "siba-roster-empty" },
+              h("span", { className: "siba-roster-empty-icon" }, h(Icon, { name: "search", size: 25 })),
+              h("h3", null, q.trim() ? `官方名册中暂未找到「${q.trim()}」` : "这个分组暂时没有成员"),
+              h("p", null, q.trim() ? "可以尝试姓名、昵称、拼音或曾属队伍。若 TA 是已离团的前辈或公开人物，也可以直接按姓名检索各平台的最新公开资讯。" : "切换其他状态分组，或清空搜索条件后再看看。"),
+              q.trim().length >= 2 ? h("button", { type: "button", className: "siba-btn primary", onClick: () => onPublic(q.trim()) }, h(Icon, { name: "sparkles", size: 14 }), `检索「${q.trim()}」的最新公开资讯`) : null,
+              q ? h("button", { type: "button", className: "siba-btn ghost", onClick: () => { setQ(""); setTab("all"); } }, "清空搜索，查看全部名册") : null)
+              : h(React.Fragment, null,
+                showActive ? renderGroup("active", matched.active, "现役成员", `官方在册 ${groups.active.length} 位${prepCount ? ` · 其中预备生 ${prepCount} 位` : ""}`) : null,
+                showGraduated ? renderGroup("graduated", matched.graduated, "毕业成员", `荣誉毕业生 ${honorCount} 位 · 历届成员档案 ${alumniCount} 位`) : null)),
+          h("div", { className: "siba-roster-foot" }, "名册、头像、生日、出道时间与队伍履历均来自丝芭官方公开成员资料；部分成员的毕业日期官方未载明，以官方最新发布为准。"),
+        ));
+    }
+
+    function MemberNewsView({ target, record, now, onBack, onRefresh, onDraft, onRoster }) {
+      const idol = record?.profile || target || {};
+      const working = !record || record.status === "working";
+      const items = record?.items || [];
+      const ready = record?.status === "ready" && items.length > 0;
+      const graduated = idol.bucket && idol.bucket !== "active";
+      const ribbonClass = graduated ? "graduated" : idol.isPrep ? "prep" : "active";
+      const ribbonText = !idol.official ? "公开人物检索" : graduated ? (idol.bucket === "honor" ? "荣誉毕业生" : "已毕业") : idol.isPrep ? "预备生" : "官方在册 · 现役";
+      const draft = record?.draft;
+      return h(React.Fragment, null,
+        h("button", { type: "button", className: "siba-member-back", onClick: onBack }, h(Icon, { name: "arrow", size: 13 }), "返回星闻首页"),
+        h("section", { className: "siba-member-hero", "aria-label": `${idol.name || ""}人物专题` },
+          h(Avatar, { idol, className: "siba-avatar member-big" }),
+          h("div", { className: "siba-member-info" },
+            h("div", { className: "siba-member-kicker" }, h(Icon, { name: "sparkles", size: 12 }), "人物实时专题 · FOCUS"),
+            h("h1", { className: "siba-member-name" }, idol.name || "正在读取人物资料", idol.nickname ? h("small", null, "昵称 · ", idol.nickname) : null),
+            h("div", { className: "siba-member-affil" }, idol.official ? rosterAffiliation(idol) : "公开资讯关键词检索 · 未收录于官方在册名册", idol.pname && idol.official ? ` · ${idol.pname}` : ""),
+            h("div", { className: "siba-member-tags" },
+              h("span", { className: `siba-ribbon ${idol.official ? ribbonClass : "graduated"}` }, ribbonText),
+              idol.official && idol.birthday ? h("span", { className: "siba-member-tag" }, h(Icon, { name: "calendar", size: 11 }), "生日 ", idol.birthday) : null,
+              idol.official && idol.joinDay ? h("span", { className: "siba-member-tag" }, h(Icon, { name: "star", size: 11 }), "出道 ", idol.joinDay) : null,
+              idol.official && graduated && idol.graduationDay ? h("span", { className: "siba-member-tag" }, h(Icon, { name: "clock", size: 11 }), "毕业 ", idol.graduationDay) : null,
+              idol.official && graduated && !idol.graduationDay ? h("span", { className: "siba-member-tag warn" }, "毕业日期官方未载明") : null),
+            idol.official && (idol.formerTeams || []).length ? h("div", { className: "siba-member-history" }, h("span", null, "曾属队伍"), h("div", { className: "siba-chip-list" }, h(TeamChips, { idol }))) : null),
+          h("div", { className: "siba-member-actions" },
+            record?.readyAt ? h("span", { className: "siba-member-updated" }, `检索于 ${formatShort(record.readyAt)}` ) : null,
+            h("button", { type: "button", className: "siba-btn ghost", disabled: working, title: "重新实时抓取各平台最新公开内容", onClick: onRefresh },
+              h(Icon, { name: "refresh", size: 14, style: working ? { animation: "siba-spin 1s linear infinite" } : undefined }), working ? "正在检索…" : "刷新最新动态"))),
+        record?.official === false ? h("div", { className: "siba-member-notice" }, h(Icon, { name: "alert", size: 16 }),
+          h("span", null, h("strong", null, record.notice || "未在官方名册中找到该姓名。"), " 以下内容按公开关键词实时检索，同名人物可能存在误匹配，不代表身份确认或官方资料；请以原帖为准。")) : null,
+        record?.sourceReports?.length ? h("div", { className: "siba-member-sources", "aria-label": "实时检索来源状态" },
+          record.sourceReports.map((s) => h("span", { key: s.id, className: `siba-sourcechip ${s.status === "error" ? "bad" : s.status === "working" || s.status === "idle" ? "idle" : ""}`, title: s.message || s.name }, h("i"), s.name, s.scanned > 0 ? ` · 扫描 ${s.scanned}` : "", s.kept > 0 ? ` · 保留 ${s.kept}` : s.status === "error" ? " · 暂不可用" : s.status === "degraded" ? " · 暂无结果" : "")),
+          h("span", { className: "siba-member-sourcenote" }, h(Icon, { name: "clock", size: 12 }), " 实时检索 · 结果留存 10 分钟")) : null,
+        record?.ai && record.ai.status !== "ready" && record.ai.status !== "working" && record.ai.message ? h("div", { className: "siba-member-notice" }, h(Icon, { name: "alert", size: 16 }), h("span", null, h("strong", null, "AI 摘要未完全启用："), record.ai.message, " 已保留原始公开信息供你核对。")) : null,
+        working ? h("div", { className: "siba-member-loading" },
+          h("span", { className: "siba-siba-loader siba-loader" }, h(Icon, { name: "refresh", size: 24 })),
+          h("strong", null, record ? `正在实时检索「${idol.name}」的最新动态…` : `正在连接「${idol.name}」的实时检索…`),
+          h("p", null, "正在并行查询 B站、今日头条与 360资讯，并按人物相关性、时效与内容质量筛选。若模型可用，还会逐条提炼摘要；请稍等片刻。"))
+          : record?.status === "error" ? h("div", { className: "siba-member-loading" },
+            h("span", { className: "siba-empty-icon", style: { marginBottom: 0 } }, h(Icon, { name: "alert", size: 24 })),
+            h("strong", null, "这次实时检索没有完成"),
+            h("p", null, record.error || "公开来源暂时不可用，请稍后重试。"),
+            h("button", { type: "button", className: "siba-btn primary", style: { marginTop: 8 }, onClick: onRefresh }, h(Icon, { name: "refresh", size: 14 }), "重新检索"))
+          : !ready ? h("div", { className: "siba-member-loading" },
+            h("strong", null, `暂未找到「${idol.name}」的最新相关动态`),
+            h("p", null, "已实时检索各公开来源，但最近一轮没有符合条件的内容。可以稍后刷新动态，或检查姓名是否准确。"),
+            h("button", { type: "button", className: "siba-btn primary", style: { marginTop: 8 }, onClick: onRefresh }, h(Icon, { name: "refresh", size: 14 }), "重新检索"))
+          : h(React.Fragment, null,
+            h("div", { className: "siba-member-sectionhead" },
+              h("h3", null, "最新相关动态", h("small", null, `${items.length} 条 · 按发布时间由新到旧`)),
+              h("button", { type: "button", className: "siba-btn primary", disabled: record.draftStatus === "working", onClick: onDraft },
+                h(Icon, { name: draft ? "news" : "pen", size: 14 }), record.draftStatus === "working" ? "正在撰写人物稿…" : draft ? "查看人物新闻稿" : "一键生成人物新闻稿")),
+            h("div", { className: "siba-stories" }, items.map((it) => h(StoryCard, { key: it.id, story: it, now })))),
+        h("footer", { className: "siba-foot" },
+          h("span", null, h("strong", null, "关于人物检索："), "动态由公开平台按人物姓名实时检索并筛选，可能包含粉丝创作、旧闻转载或同名信息，不代表身份确认、偶像或平台立场；请以官方发布及原帖为准。"),
+          h("span", null, h("strong", null, "关于新闻稿："), "人物新闻稿由 AI 或规则根据本轮检索结果整理，可能存在遗漏或偏差，发布前请核对原帖。")));
+    }
+
     /* ------------------------------- app ------------------------------- */
     function SibaNewsPage() {
       const [snap, setSnap] = useState(null);
@@ -546,11 +886,23 @@ window.__ModuleLoader__.load({
       const [draftOpen, setDraftOpen] = useState(false);
       const [copied, setCopied] = useState(false);
       const [copyError, setCopyError] = useState("");
+      const [rosterOpen, setRosterOpen] = useState(false);
+      const [rosterData, setRosterData] = useState([]);
+      const [rosterLoading, setRosterLoading] = useState(false);
+      const [rosterError, setRosterError] = useState("");
+      const [rosterNonce, setRosterNonce] = useState(0);
+      const [memberTarget, setMemberTarget] = useState(null);
+      const [memberRecord, setMemberRecord] = useState(null);
+      const [memberDraftOpen, setMemberDraftOpen] = useState(false);
+      const [memberCopied, setMemberCopied] = useState(false);
+      const [memberCopyError, setMemberCopyError] = useState("");
       const [toast, setToast] = useState("");
       const toastTimer = useRef(null);
       const aliveRef = useRef(true);
       const loadedRef = useRef(false);
       const snapRef = useRef(null);
+      const memberRef = useRef(null);
+      const memberReqRef = useRef(0);
       snapRef.current = snap;
 
       const notify = (msg) => { setToast(msg); if (toastTimer.current) clearTimeout(toastTimer.current); toastTimer.current = setTimeout(() => setToast(""), 2600); };
@@ -585,6 +937,49 @@ window.__ModuleLoader__.load({
       }, []);
       useEffect(() => { setVisible(PAGE_SIZE); }, [bucket, team, query]);
       useEffect(() => { setCopied(false); setCopyError(""); }, [snap?.draft?.generatedAt]);
+      useEffect(() => { setMemberCopied(false); setMemberCopyError(""); }, [memberRecord?.draft?.generatedAt]);
+      useEffect(() => {
+        if (!rosterOpen) return undefined;
+        let stopped = false;
+        if (!rosterData.length) setRosterLoading(true);
+        setRosterError("");
+        request("/roster", { headers: { accept: "application/json" } }).then((j) => {
+          if (stopped || !aliveRef.current) return;
+          setRosterData(Array.isArray(j.roster) ? j.roster : []);
+          setRosterLoading(false);
+        }).catch((err) => {
+          if (stopped || !aliveRef.current) return;
+          setRosterLoading(false);
+          setRosterError(err instanceof Error ? err.message : String(err));
+        });
+        return () => { stopped = true; };
+      }, [rosterOpen, rosterNonce]);
+      useEffect(() => {
+        const key = memberRecord?.key;
+        const pending = memberRecord?.status === "working" || memberRecord?.draftStatus === "working";
+        if (!memberTarget || !key || !pending) return undefined;
+        let stopped = false;
+        const poll = async () => {
+          try {
+            const j = await request(`/member-news?key=${encodeURIComponent(key)}`, { headers: { accept: "application/json" } });
+            if (!stopped && aliveRef.current && j.record && memberRef.current?.key === key) {
+              memberRef.current = j.record;
+              setMemberRecord(j.record);
+            }
+          } catch (err) {
+            const msg = err instanceof Error ? err.message : String(err);
+            if (!stopped && aliveRef.current && memberRef.current?.key === key && (msg.includes("过期") || msg.includes("不存在"))) {
+              const cur = memberRef.current;
+              const next = { ...cur, status: cur.status === "working" ? "error" : cur.status, error: cur.status === "working" ? msg : cur.error, draftStatus: cur.draftStatus === "working" ? "error" : cur.draftStatus, draftError: cur.draftStatus === "working" ? msg : cur.draftError };
+              memberRef.current = next;
+              setMemberRecord(next);
+            }
+          }
+        };
+        poll();
+        const id = setInterval(poll, 1600);
+        return () => { stopped = true; clearInterval(id); };
+      }, [memberTarget?.name, memberRecord?.key, memberRecord?.status, memberRecord?.draftStatus]);
 
       const resolvedTheme = appearance.theme === "auto" ? (systemDark ? "dark" : "light") : appearance.theme;
       const fontStack = FONTS.find((f) => f.id === appearance.font)?.stack || FONTS[0].stack;
@@ -635,6 +1030,95 @@ window.__ModuleLoader__.load({
         catch (err) { setCopied(false); setCopyError(err.message || "复制失败，请重试"); notify("复制失败，请检查剪贴板权限"); }
       };
 
+      const putMember = (record) => {
+        memberRef.current = record;
+        if (aliveRef.current) setMemberRecord(record);
+      };
+      const leaveMember = () => {
+        memberReqRef.current++;
+        memberRef.current = null;
+        setMemberTarget(null); setMemberRecord(null); setMemberDraftOpen(false);
+        setMemberCopied(false); setMemberCopyError("");
+      };
+      const openMember = async (profile) => {
+        if (!profile?.name) return;
+        const seq = ++memberReqRef.current;
+        setRosterOpen(false); setDraftOpen(false); setMemberDraftOpen(false);
+        setMemberCopied(false); setMemberCopyError("");
+        setMemberTarget(profile); memberRef.current = null; setMemberRecord(null);
+        try {
+          const j = await postJson("/member-news", { name: profile.name, sid: profile.official && profile.sid ? profile.sid : undefined, force: false });
+          if (!aliveRef.current || seq !== memberReqRef.current) return;
+          if (j.record) putMember(j.record);
+        } catch (err) {
+          if (!aliveRef.current || seq !== memberReqRef.current) return;
+          const msg = err instanceof Error ? err.message : String(err);
+          putMember({ profile, official: profile.official === true, status: "error", error: msg, items: [], sourceReports: [], draftStatus: "idle", draft: null, draftError: null });
+          notify(`人物检索失败：${msg}`);
+        }
+      };
+      const openPublicMember = async (name) => {
+        const clean = String(name || "").trim();
+        if (clean.length < 2) { notify("请输入至少两个字符的姓名再检索"); return; }
+        const seq = ++memberReqRef.current;
+        const placeholder = { name: clean, official: false, group: "公开人物", team: "公开资讯检索", teamLabel: "公开资讯检索" };
+        await openMember(placeholder);
+        // openMember owns the request sequence; a placeholder marked official:false is always resolved by name.
+      };
+      const refreshMember = async () => {
+        const cur = memberRef.current;
+        if (!cur?.key || cur.status === "working") return;
+        const seq = ++memberReqRef.current;
+        setMemberCopied(false); setMemberCopyError("");
+        try {
+          const j = await postJson("/member-news", { name: cur.profile?.name || memberTarget?.name, sid: cur.profile?.official && cur.profile?.sid ? cur.profile.sid : undefined, force: true });
+          if (!aliveRef.current || seq !== memberReqRef.current) return;
+          if (j.record) { putMember(j.record); notify("已开始重新实时检索，稍候呈现最新动态"); }
+        } catch (err) {
+          if (!aliveRef.current || seq !== memberReqRef.current) return;
+          notify(`刷新人物动态失败：${err.message}`);
+        }
+      };
+      const openMemberDraft = async () => {
+        const cur = memberRef.current;
+        if (!cur?.key) return;
+        if (cur.status === "working") { notify("正在实时检索动态，完成后即可生成人物稿"); return; }
+        if (cur.status !== "ready" || !(cur.items || []).length) { notify("本次检索没有可用于成稿的动态，请重新检索"); return; }
+        if (cur.draftStatus === "working") { setMemberDraftOpen(true); return; }
+        setMemberDraftOpen(true);
+        try {
+          const j = await postJson("/member-news/draft", { key: cur.key, force: false });
+          if (!aliveRef.current || memberRef.current?.key !== cur.key) return;
+          if (j.record) putMember(j.record);
+        } catch (err) {
+          if (!aliveRef.current || memberRef.current?.key !== cur.key) return;
+          const msg = err instanceof Error ? err.message : String(err);
+          putMember({ ...memberRef.current, draftStatus: "error", draftError: msg });
+          notify(`生成人物稿失败：${msg}`);
+        }
+      };
+      const regenerateMember = async () => {
+        const cur = memberRef.current;
+        if (!cur?.key || cur.draftStatus === "working" || cur.status !== "ready") return;
+        setMemberCopied(false); setMemberCopyError("");
+        try {
+          const j = await postJson("/member-news/draft", { key: cur.key, force: true });
+          if (!aliveRef.current || memberRef.current?.key !== cur.key) return;
+          if (j.record) putMember(j.record);
+        } catch (err) {
+          if (!aliveRef.current || memberRef.current?.key !== cur.key) return;
+          const msg = err instanceof Error ? err.message : String(err);
+          putMember({ ...memberRef.current, draftStatus: "error", draftError: msg });
+          notify(`生成人物稿失败：${msg}`);
+        }
+      };
+      const doMemberCopy = async () => {
+        const text = memberRef.current?.draft?.plainText;
+        if (!text) return;
+        try { await copyToClipboard(text); setMemberCopied(true); setMemberCopyError(""); notify("已复制人物稿全文，可直接粘贴"); }
+        catch (err) { setMemberCopied(false); setMemberCopyError(err.message || "复制失败，请重试"); notify("复制失败，请检查剪贴板权限"); }
+      };
+
       if (!snap) {
         return h("div", { className: "siba-app", "data-theme": resolvedTheme, style: { fontFamily: fontStack, fontSize: `${appearance.fontSize}px` } }, h("style", null, CSS),
           h("div", { className: "siba-loading", style: { minHeight: "100vh" } },
@@ -650,8 +1134,9 @@ window.__ModuleLoader__.load({
       const noData = !groups.length;
       return h("div", { className: "siba-app", "data-theme": resolvedTheme, style: { fontFamily: fontStack, fontSize: `${appearance.fontSize}px` } },
         h("style", null, CSS),
-        h(TopBar, { snap, now, resolvedTheme, appearance, setAppearance, appearanceOpen, setAppearanceOpen, onRefresh: handleRefresh, onDraft: openDraft }),
+        h(TopBar, { snap: memberTarget ? memberRecord : snap, now, resolvedTheme, appearance, setAppearance, appearanceOpen, setAppearanceOpen, onRefresh: handleRefresh, onDraft: memberTarget ? openMemberDraft : openDraft, onRoster: () => setRosterOpen(true), memberMode: !!memberTarget }),
         h("main", { className: "siba-main" },
+          memberTarget ? h(MemberNewsView, { target: memberTarget, record: memberRecord, now, onBack: leaveMember, onRefresh: refreshMember, onDraft: openMemberDraft, onRoster: () => setRosterOpen(true) }) : h(React.Fragment, null,
           h(Hero, { snap, now }),
           netError ? h("div", { className: "siba-notice" }, h(Icon, { name: "alert", size: 16 }), h("span", null, h("strong", null, "连接暂时中断："), netError, "。页面会在恢复后自动更新。")) : null,
           snap.lastError && !snap.refreshing ? h("div", { className: "siba-notice" }, h(Icon, { name: "alert", size: 16 }), h("span", null, h("strong", null, "上一轮刷新没有完成："), snap.lastError)) : null,
@@ -678,8 +1163,15 @@ window.__ModuleLoader__.load({
             h("footer", { className: "siba-foot" },
               h("span", null, h("strong", null, "关于内容："), "丝芭星闻整理公开来源的标题与摘要，不代表偶像或平台立场。AI 摘要与新闻稿可能存在偏差，请以官方发布及原帖为准。"),
               h("span", null, h("strong", null, "关于行程："), "仅展示官方近期日程中明确点名成员或队伍的安排；未列出不代表没有行程。荣誉毕业生与历届成员不分配现役队伍日程。"),
-              h("span", null, h("strong", null, "数据说明："), `官方名册 ${stats.rosterCount || 0} 位（现役 ${Math.max(0, (stats.activeCount || 0) - (stats.prepCount || 0))} · 预备生 ${stats.prepCount || 0} · 荣誉毕业 ${stats.honorCount || 0} · 毕业档案 ${stats.alumniCount || 0}）；` , snap.ai?.status === "ready" ? `AI 梳理 ${stats.aiSummaryCount || 0}/${stats.itemCount || 0} 条` : `规则整理（${snap.ai?.message || "AI 摘要暂不可用"}）`)))),
-        h(DraftModal, { snap, open: draftOpen, onClose: () => setDraftOpen(false), onRegenerate: regenerate, copied, onCopy: doCopy, copyError }),
+              h("span", null, h("strong", null, "数据说明："), `官方名册 ${stats.rosterCount || 0} 位（现役 ${Math.max(0, (stats.activeCount || 0) - (stats.prepCount || 0))} · 预备生 ${stats.prepCount || 0} · 荣誉毕业 ${stats.honorCount || 0} · 毕业档案 ${stats.alumniCount || 0}）；` , snap.ai?.status === "ready" ? `AI 梳理 ${stats.aiSummaryCount || 0}/${stats.itemCount || 0} 条` : `规则整理（${snap.ai?.message || "AI 摘要暂不可用"}）`))))),
+        h(RosterExplorer, { open: rosterOpen, roster: rosterData, loading: rosterLoading, error: rosterError, onRetry: () => setRosterNonce((v) => v + 1), onClose: () => setRosterOpen(false), onMember: openMember, onPublic: (name) => { setRosterOpen(false); void openPublicMember(name); } }),
+        h(DraftModal, { snap, open: !memberTarget && draftOpen, onClose: () => setDraftOpen(false), onRegenerate: regenerate, copied, onCopy: doCopy, copyError }),
+        memberTarget && memberRecord ? h(DraftModal, {
+          snap: { draftStatus: memberRecord.draftStatus || "idle", draft: memberRecord.draft || null, draftError: memberRecord.draftError || null },
+          open: memberDraftOpen, onClose: () => setMemberDraftOpen(false), onRegenerate: regenerateMember,
+          copied: memberCopied, onCopy: doMemberCopy, copyError: memberCopyError,
+          memberMode: true, subjectName: memberRecord.profile?.name || memberTarget.name || "",
+        }) : null,
         toast ? h("div", { className: "siba-toast", role: "status" }, toast) : null);
     }
 

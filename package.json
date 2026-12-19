@@ -1,8 +1,8 @@
 {
   "name": "dsh-siba-news",
-  "version": "1.0.0",
+  "version": "2.1.0",
   "private": false,
-  "description": "丝芭星闻 SIBA NEWS：追踪 SNH48 GROUP 成员的公开动态与官方近期行程，按偶像整理卡片，用 DSH 默认模型生成摘要与可一键复制的新闻稿，每 12 小时更新。",
+  "description": "丝芭星闻 SIBA NEWS：追踪 SNH48 GROUP 成员的公开动态与官方近期行程，支持在官方名册中检索现役与毕业爱豆、实时抓取人物最新公开资讯并生成可一键复制的新闻稿。",
   "type": "module",
   "main": "index.js",
   "engines": {
@@ -52,7 +52,7 @@
   },
   "scripts": {
     "test": "node test.mjs",
-    "check": "node --check index.js && node --check client.js && node --check lib/core.js && node --check lib/sources.js && node --check lib/performances.js && node --check test.mjs"
+    "check": "node --check index.js && node --check client.js && node --check lib/core.js && node --check lib/sources.js && node --check lib/performances.js && node --check lib/member-news.js && node --check test.mjs"
   },
   "repository": {
     "type": "git",
